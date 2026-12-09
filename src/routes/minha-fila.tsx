@@ -140,7 +140,7 @@ function MinhaFilaPage() {
               Comece pelo primeiro card. A ordem já considera urgência e próximo passo.
             </p>
           </div>
-          <Badge className="shrink-0 border-white/20 bg-white/15 text-white hover:bg-white/15">
+          <Badge className="shrink-0 border-primary-foreground/20 bg-primary-foreground/15 text-primary-foreground hover:bg-primary-foreground/15">
             {plural(fila.agora.length, "agora", "agora")}
           </Badge>
         </div>

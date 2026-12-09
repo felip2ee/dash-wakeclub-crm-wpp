@@ -51,8 +51,10 @@
   --serie-equipe: oklch(0.65 0.16 158);
   --serie-ia: oklch(0.63 0.18 300);
 
-  /* No escuro o fundo já é #1A120F: o degradê sobe dois passos para não sumir nele. */
-  --gradiente-primario: linear-gradient(135deg, #30261f, #3e322b);
+  /* No escuro a tinta é o próprio fundo e o marrom some no card: o degradê vai para o
+     azul (família do acento). Pontas: branco 4,85/4,57:1; card #251C18 3,44/3,65:1;
+     muted/secondary/accent #30261F 3,04/3,23:1. Marca seleção, então precisa dos 3:1. */
+  --gradiente-primario: linear-gradient(135deg, #3274b8, #3a78bc);
 
   --sucesso-whatsapp: oklch(0.77 0.2 149);
 }
