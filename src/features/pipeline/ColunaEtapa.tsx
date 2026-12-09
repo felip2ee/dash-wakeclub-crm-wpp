@@ -10,7 +10,13 @@ import { progressoDaEtapa } from "./progresso";
 // Coluna grande demais vira rolagem infinita; mostra as primeiras e um "+ n leads" (referência 05).
 const VISIVEIS = 20;
 
-export function ColunaEtapa({ coluna }: { coluna: ColunaPipeline<LeadPipeline> }) {
+export function ColunaEtapa({
+  coluna,
+  destaqueId,
+}: {
+  coluna: ColunaPipeline<LeadPipeline>;
+  destaqueId: string | null;
+}) {
   const [todos, setTodos] = useState(false);
   const cards = todos ? coluna.cards : coluna.cards.slice(0, VISIVEIS);
   const escondidos = coluna.quantidade - cards.length;
@@ -31,7 +37,12 @@ export function ColunaEtapa({ coluna }: { coluna: ColunaPipeline<LeadPipeline> }
           </div>
         </dl>
         {cards.map((lead) => (
-          <CardLead key={lead.id} lead={lead} progresso={progresso} />
+          <CardLead
+            key={lead.id}
+            lead={lead}
+            progresso={progresso}
+            destaque={lead.id === destaqueId}
+          />
         ))}
         {coluna.quantidade === 0 && (
           <p className="rounded-lg bg-muted p-6 text-center text-sm text-muted-foreground">

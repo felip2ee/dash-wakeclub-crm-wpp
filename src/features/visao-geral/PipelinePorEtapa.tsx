@@ -14,7 +14,8 @@ export function PipelinePorEtapa({ colunas }: { colunas: Coluna[] }) {
     <section className="rounded-lg bg-card p-6 text-card-foreground shadow-cartao">
       <h2 className="text-2xl font-medium">Pipeline por etapa</h2>
       <p className="text-sm text-muted-foreground">
-        Quantidade de leads, valor total do pipeline e valor esperado em cada etapa
+        Quantidade de leads, valor total do pipeline e valor esperado em cada etapa. A barra compara
+        o valor cheio com o da maior etapa.
       </p>
       {etapas.every((c) => c.quantidade === 0) && (
         <p className="mt-3 text-sm text-muted-foreground">Nenhum lead no funil ainda.</p>

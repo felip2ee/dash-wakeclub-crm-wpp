@@ -45,7 +45,8 @@ function KpiComLegenda({
 }
 
 // Os quatro KPIs da referência 03: dois do pipeline (estado atual) e dois de vendas.
-// Um só KPI em destaque escuro por linha (DESIGN.md do design system).
+// Um só KPI em destaque escuro por linha (DESIGN.md do design system). Grade 2×2:
+// em quatro colunas o número grande estoura com valores de seis dígitos.
 export function Kpis({
   totais,
   vendas,
@@ -54,7 +55,7 @@ export function Kpis({
   vendas: ResumoDinheiro | undefined;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {totais ? (
         <>
           <KpiComLegenda
