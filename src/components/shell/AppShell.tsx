@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+import { BarraSuperior } from "@/components/ui/barra-superior";
 import { listarFilaAprovacao } from "@/server/aprovacao";
 import type { Sessao } from "@/server/auth";
 import { listarMeusLeads } from "@/server/meus-leads";
@@ -56,14 +57,19 @@ export function AppShell({
       />
       <div className="flex min-w-0 flex-1 flex-col">
         {/* viewport-fit=cover: no iPhone instalado o cabeçalho desce abaixo da barra de status. */}
-        <header
+        <div
           className={cn(
-            "sticky top-0 z-20 flex h-(--cabecalho) items-center gap-3 border-b border-border bg-background/80 px-4 pt-[env(safe-area-inset-top)] backdrop-blur",
+            "sticky top-0 z-20 flex h-(--cabecalho) items-center bg-background/80 px-3 pt-[env(safe-area-inset-top)] backdrop-blur md:px-4",
             telaCheia && "max-md:hidden",
           )}
         >
-          {cabecalho}
-        </header>
+          {/* Sem busca global ainda: o meio da barra leva o estado do número, que se alinha
+              sozinho (ml-auto) dentro desta faixa de largura total. */}
+          <BarraSuperior
+            className="min-w-0 flex-1 px-4 py-2.5"
+            busca={<div className="flex min-w-0 items-center gap-3">{cabecalho}</div>}
+          />
+        </div>
         {/* Espaço da barra inferior flutuante no celular (--barra-inferior em styles.css). */}
         <main className={cn("min-h-0 flex-1 md:pb-0", !telaCheia && "pb-(--barra-inferior)")}>
           {children}

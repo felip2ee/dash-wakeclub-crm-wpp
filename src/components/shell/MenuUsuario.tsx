@@ -21,7 +21,7 @@ export function MenuUsuario({ sessao }: { sessao: Sessao }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={`Menu da conta de ${sessao.nome}`}
-        className="flex min-h-11 w-full items-center gap-3 rounded-xl px-2 py-2 text-left hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring"
+        className="flex min-h-11 w-full items-center gap-3 rounded-full px-2 py-2 text-left outline-none transition-colors hover:bg-sidebar-accent/40 focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar data-[state=open]:bg-sidebar-accent/40 motion-reduce:transition-none"
       >
         <AvatarIniciais nome={sessao.nome} />
         <span className="min-w-0 flex-1">

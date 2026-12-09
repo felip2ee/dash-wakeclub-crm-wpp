@@ -44,6 +44,7 @@
   --color-frio: var(--frio);
   --color-frio-foreground: var(--frio-foreground);
   --color-acento: var(--acento);
+  --color-acento-foreground: var(--acento-foreground);
   --color-acento-suave: var(--acento-suave);
   --color-acento-forte: var(--acento-forte);
   --color-chart-1: var(--chart-1);
@@ -91,6 +92,8 @@
   --acento: #6DB6F4;
   --acento-suave: rgb(109 182 244 / 15%);
   --acento-forte: #3A8FDB;
+  /* Texto sobre o acento: tinta fixa nos dois temas (no escuro --foreground é claro). */
+  --acento-foreground: #1A120F;
 
   /* Semânticas e temperatura do lead: independentes do acento. */
   --destructive: #C8372D;
@@ -119,7 +122,8 @@
   --sidebar-foreground: #F2F0EE;
   --sidebar-primary: #6DB6F4;
   --sidebar-primary-foreground: #1A120F;
-  --sidebar-accent: #2B211D;
+  /* Item ativo: 3,2:1 contra a lateral (elemento não textual) e branco por cima a 5,8:1. */
+  --sidebar-accent: #6E645E;
   --sidebar-accent-foreground: #FFFFFF;
   --sidebar-border: rgb(255 255 255 / 8%);
   --sidebar-ring: #6DB6F4;
@@ -143,10 +147,18 @@
   --border: rgb(255 255 255 / 10%);
   --input: rgb(255 255 255 / 14%);
   --ring: #6DB6F4;
+  --acento-foreground: #1A120F;
   --chart-4: #F5F2EF;
 
+  /* Semânticas usadas como texto precisam de 4,5:1 no cartão escuro: tons claros com tinta por cima. */
+  --destructive: #F2837A;
+  --destructive-foreground: #1A120F;
+  --success: #4CC38A;
+  --success-foreground: #1A120F;
+  --info: #7DB5EC;
+  --info-foreground: #1A120F;
+
   --sidebar: #120C0A;
-  --sidebar-accent: #251C18;
 }
 
 @layer base {
@@ -170,6 +182,6 @@
   font-variant-numeric: tabular-nums;
   & .decimais {
     font-size: 0.6em;
-    opacity: 0.4;
+    opacity: 0.6;
   }
 }
