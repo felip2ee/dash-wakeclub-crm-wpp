@@ -1,14 +1,15 @@
 /**
  * Visão geral do admin (referência 03): o resumo comercial vem de `lerComercial`, os
  * alertas contam o que pede ação (aprovações, follow-ups vencidos, vendas sem dono, fila
- * do motor) e o ranking e a comissão vêm de `lerResumoDinheiro` (fase 4).
+ * do motor) e o ranking e a comissão vêm de `lerResumoDinheiro` (fase 4). Funil da coorte e
+ * série diária vêm de `comercial.ts`.
  */
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { lerMonitorFila } from "./admin-motor";
 import { exigirAdmin } from "./auth";
-import { lerComercial } from "./comercial";
+import { lerComercial, lerFunilCoorte, lerSerieDiaria } from "./comercial";
 import { type ClienteDb, getPoolMotor } from "./db";
 import { lerResumoDinheiro } from "./dinheiro";
 
@@ -62,10 +63,12 @@ export const getVisaoGeral = createServerFn({ method: "GET" })
   )
   .handler(async ({ data }) => {
     await exigirAdmin();
-    const [alertas, vendas, comercial] = await Promise.all([
+    const [alertas, vendas, comercial, funil, serie] = await Promise.all([
       lerAlertas(getPoolMotor(), data.vendedorId ?? null),
       lerResumoDinheiro(getPoolMotor(), data.periodo, data.vendedorId ?? null),
       lerComercial(getPoolMotor(), data.periodo, data.vendedorId ?? null),
+      lerFunilCoorte(getPoolMotor(), data.periodo, data.vendedorId ?? null),
+      lerSerieDiaria(getPoolMotor(), data.periodo, data.vendedorId ?? null),
     ]);
-    return { alertas, vendas, comercial };
+    return { alertas, vendas, comercial, funil, serie };
   });

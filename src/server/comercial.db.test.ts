@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { randomUUID } from "node:crypto";
 
-import { lerComercial } from "./comercial";
+import { lerComercial, lerFunilCoorte, lerSerieDiaria } from "./comercial";
 import { comTransacao, getPoolMotor } from "./db";
 import { bancoTesteAtivo, criarVendedor, telefoneUnico } from "./motor/banco-teste";
 import { registrarMensagem } from "./motor/ingestao";
@@ -203,5 +203,83 @@ describe.skipIf(!bancoTesteAtivo)("resumo comercial", () => {
     expect(r.vendas.quantidade.atual).toBe(1);
     expect(r.coorte.compraram).toBe(1);
     expect(r.clientesExistentes.quantidade).toBe(0);
+  });
+});
+
+describe.skipIf(!bancoTesteAtivo)("funil da coorte e série diária", () => {
+  test("funil conta a coorte e respeita o vendedor", async () => {
+    const a = await criarVendedor("Vendedor Funil A");
+    const b = await criarVendedor("Vendedor Funil B");
+    await lead(a, "2026-10-03T15:00:00Z");
+    await lead(a, "2026-10-04T15:00:00Z", { resposta: 10 }); // Em atendimento
+    const comprou = await lead(a, "2026-10-05T15:00:00Z");
+    await vender(comprou.telefone, "2026-10-06T15:00:00Z", 360);
+    // A etapa vem do evento de compra do app, não de `processarVenda`.
+    await db().query("update wakeclub.leads set etiqueta = 'Aluno com horas' where id = $1::uuid", [
+      comprou.leadId,
+    ]);
+    await lead(b, "2026-10-05T15:00:00Z");
+
+    const funil = await lerFunilCoorte(db(), outubro, a);
+    expect(funil).toEqual([
+      { rotulo: "Novos", quantidade: 3 },
+      { rotulo: "Em atendimento", quantidade: 2 },
+      { rotulo: "Link enviado", quantidade: 1 },
+      { rotulo: "Compraram", quantidade: 1 },
+    ]);
+    const r = await lerComercial(db(), outubro, a, agora);
+    expect(funil[3].quantidade).toBe(r.coorte.compraram);
+  });
+
+  test("encerrado conta só em Novos", async () => {
+    const a = await criarVendedor("Vendedor Funil Encerrado");
+    const l = await lead(a, "2026-10-03T15:00:00Z", { resposta: 10 });
+    await db().query("update wakeclub.leads set etiqueta = 'Encerrado' where id = $1::uuid", [
+      l.leadId,
+    ]);
+    expect((await lerFunilCoorte(db(), outubro, a)).map((e) => e.quantidade)).toEqual([1, 0, 0, 0]);
+  });
+
+  test("funil vazio devolve zeros", async () => {
+    const a = await criarVendedor("Vendedor Funil Vazio");
+    expect(await lerFunilCoorte(db(), outubro, a)).toEqual([
+      { rotulo: "Novos", quantidade: 0 },
+      { rotulo: "Em atendimento", quantidade: 0 },
+      { rotulo: "Link enviado", quantidade: 0 },
+      { rotulo: "Compraram", quantidade: 0 },
+    ]);
+  });
+
+  test("série tem um ponto por dia, zerado sem venda", async () => {
+    const a = await criarVendedor("Vendedor Série Vazia");
+    const serie = await lerSerieDiaria(db(), outubro, a);
+    expect(serie).toHaveLength(31);
+    expect(serie[0]).toEqual({ dia: "2026-10-01", faturamento: 0, meta: 2 });
+    expect(serie[30].dia).toBe("2026-10-31");
+    expect(serie.every((p) => p.faturamento === 0)).toBe(true);
+  });
+
+  test("venda 23h30 SP cai no dia SP", async () => {
+    const a = await criarVendedor("Vendedor Série Fuso");
+    const l = await lead(a, "2026-10-01T15:00:00Z");
+    await vender(l.telefone, "2026-10-10T02:30:00Z", 150.5);
+    await vender(l.telefone, "2026-10-09T15:00:00Z", 100);
+    const serie = await lerSerieDiaria(db(), outubro, a);
+    expect(serie.find((p) => p.dia === "2026-10-09")?.faturamento).toBe(250.5);
+    expect(serie.find((p) => p.dia === "2026-10-10")?.faturamento).toBe(0);
+  });
+
+  test("série respeita o vendedor", async () => {
+    const a = await criarVendedor("Vendedor Série A");
+    const b = await criarVendedor("Vendedor Série B");
+    const la = await lead(a, "2026-10-01T15:00:00Z");
+    const lb = await lead(b, "2026-10-01T15:00:00Z");
+    await vender(la.telefone, "2026-10-15T15:00:00Z", 300);
+    await vender(lb.telefone, "2026-10-15T15:00:00Z", 70);
+    const dia15 = async (v: string | null) =>
+      (await lerSerieDiaria(db(), outubro, v)).find((p) => p.dia === "2026-10-15")?.faturamento;
+    expect(await dia15(a)).toBe(300);
+    expect(await dia15(b)).toBe(70);
+    expect(await dia15(null)).toBeGreaterThanOrEqual(370);
   });
 });
