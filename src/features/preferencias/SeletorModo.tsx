@@ -1,4 +1,4 @@
-import { SeletorPreferencia } from "./SeletorTema";
+import { SeletorPreferencia } from "./SeletorPreferencia";
 
 export function SeletorModo({ className }: { className?: string }) {
   return (

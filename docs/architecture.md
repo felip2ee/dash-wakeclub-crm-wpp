@@ -188,11 +188,12 @@ lateral no desktop e as abas inferiores no celular, com itens por papel definido
   atendente para `/inicio`; vale após o login e quando um papel abre a página do outro.
   `/inicio` redireciona o admin; `/meus-leads` redireciona o admin para `/kanban`;
   `/followups` redireciona o admin para `/wf02?aba=followups`.
-- **Preferências** (`src/features/preferencias/`): tema (`verde` ou `rosa`), modo (`sistema`,
-  `claro`, `escuro`) e densidade (`grande`, `medio`, `pequeno`) ficam em `localStorage`, na
-  chave `wakecrm.preferencias`, e vão ao `<html>` como `data-tema`, `data-densidade` e a
-  classe `.dark`. Um script inline no `<head>` aplica antes da hidratação para não piscar.
-  Valem só para o navegador em que foram escolhidas. Tokens em `docs/design.md`.
+- **Preferências** (`src/features/preferencias/`): modo (`claro`, `escuro`, `sistema`; sem nada
+  guardado, vale `claro`) e densidade (`grande`, `medio`, `pequeno`) ficam em `localStorage`, na
+  chave `wakecrm.preferencias`, e vão ao `<html>` como `data-densidade` e a classe `.dark`. Não
+  há mais `tema` nem `data-tema`; um `tema` antigo guardado é ignorado. Um script inline no
+  `<head>` aplica antes da hidratação para não piscar. Valem só para o navegador em que foram
+  escolhidas. Tokens em `docs/design.md`.
 
 ## Rotas e superfícies HTTP
 
@@ -256,8 +257,8 @@ domínio mantidos manualmente.
 | `admin-ia.ts`          | `getPainelIa`, `getRitmo`, `definirRitmoAdmin`, `registrarExecucao`             | `configuracoes`, `followups`, `leads`; aquecido exige confirmação                                |
 | `configuracoes.ts`     | `getConfiguracoes`, `definirPrecoHora`, `definirMetaVendasDia`                  | `configuracoes` (`preco_hora`, `meta_vendas_dia`)                                                                 |
 | `aprovacao.ts`         | `listarFilaAprovacao`, `listarVendedoresAprovacao`, `decidirFollowup`           | `followups`, `followup_avaliacoes`, `eventos_automacao`; posse conferida no servidor             |
-| `visao-geral.ts`       | `getVisaoGeral`                                                                 | alertas de operação + `lerComercial` + `lerResumoDinheiro`                                       |
-| `comercial.ts`         | `lerComercial` (usado por `getVisaoGeral`)                                      | vendas × meta, leads novos por coorte, origem, atendimento; pool do motor, sem `createServerFn`  |
+| `visao-geral.ts`       | `getVisaoGeral`                                                                 | alertas de operação + `lerComercial` + `lerFunilCoorte` + `lerSerieDiaria` + `lerResumoDinheiro` |
+| `comercial.ts`         | `lerComercial`, `lerFunilCoorte`, `lerSerieDiaria` (usados por `getVisaoGeral`) | vendas × meta, leads novos por coorte, funil da coorte (etapa atual ou compra), série diária de vendas × meta por dia e faturamento, origem, atendimento; pool do motor, sem `createServerFn` |
 | `dinheiro.ts`          | `getResumoDinheiro`, `getPainelVendedor`, `getRankingSemanal`                   | `vendas`, `fechamentos`, `leads`; vendedor só vê o próprio dinheiro                              |
 | `vendas.ts`            | `listarVendas`, `listarVendasSemDono`, `vincularVenda`, `estornarVenda`         | `vendas`; admin                                                                                  |
 | `fechamento.ts`        | `getFechamento`, `marcarPago`, `listarLancamentos`                              | `fechamentos`, `lancamentos_comissao`; admin                                                     |

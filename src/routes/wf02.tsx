@@ -593,7 +593,7 @@ function AbaFila({ itens }: { itens: LeadNoMotor[] }) {
         </h3>
         <button
           onClick={() => setSoProblemas((v) => !v)}
-          className="text-xs text-primary hover:underline"
+          className="text-xs text-primary underline underline-offset-4"
         >
           {soProblemas ? "mostrar todos os pendentes" : "mostrar só os problemas"}
         </button>
@@ -888,7 +888,7 @@ function CardFollowup({ f }: { f: Followup }) {
           <Link
             to="/"
             search={{ lead: f.leadId }}
-            className="inline-flex text-sm font-medium text-primary hover:underline"
+            className="inline-flex text-sm font-medium text-primary underline underline-offset-4"
           >
             Abrir conversa completa do lead
           </Link>

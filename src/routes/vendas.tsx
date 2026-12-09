@@ -64,7 +64,7 @@ function VendasPage() {
         <Select value={vendedor} onValueChange={setVendedor}>
           <SelectTrigger
             aria-label="Vendedor"
-            className="min-h-11 w-auto gap-2 rounded-xl bg-card px-4"
+            className="min-h-11 w-auto gap-2 rounded-full bg-card px-4 shadow-cartao"
           >
             <UserRound aria-hidden className="h-4 w-4" />
             <span className="font-semibold">Vendedor:</span>

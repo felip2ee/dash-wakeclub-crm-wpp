@@ -60,7 +60,7 @@ export function Ritmo() {
           <RadioGroupPrimitive.Item
             key={m.valor}
             value={m.valor}
-            className="group rounded-xl border border-border p-3 text-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:border-transparent data-[state=checked]:bg-gradiente-primario data-[state=checked]:text-white motion-reduce:transition-none"
+            className="group rounded-xl border border-border p-3 text-center transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:border-transparent data-[state=checked]:bg-gradiente-primario data-[state=checked]:text-white motion-reduce:transition-none"
           >
             <span className="flex items-center justify-center gap-2 font-semibold">
               <m.icone aria-hidden className="h-4 w-4" />

@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{
       { property: "og:description", content: "Espelho somente-leitura do CRM da Wake Club." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#0b1220" },
+      { name: "theme-color", content: "#1A120F" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "Wake Club" },
@@ -105,11 +105,12 @@ export const Route = createRootRouteWithContext<{
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // Satoshi (tema Nova Digital) vem do CDN da Fontshare: a licença para hospedar aqui não foi confirmada.
+      { rel: "preconnect", href: "https://api.fontshare.com" },
+      { rel: "preconnect", href: "https://cdn.fontshare.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+        href: "https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap",
       },
     ],
   }),
@@ -143,7 +144,7 @@ function RootShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    // suppressHydrationWarning: o script inline muda data-tema, data-densidade e
+    // suppressHydrationWarning: o script inline muda data-densidade e
     // a classe `dark` do <html> antes de o React hidratar.
     <html lang="pt-BR" suppressHydrationWarning>
       <head>

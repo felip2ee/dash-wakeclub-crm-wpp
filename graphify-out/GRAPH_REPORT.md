@@ -1,31 +1,31 @@
-# Graph Report - dash-wakeclub-crm-wpp  (2026-11-04)
+# Graph Report - design-novadigital  (2026-12-09)
 
 ## Corpus Check
-- 313 files · ~697,138 words
+- 460 files · ~298,433 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 11 file(s) not represented in the graph (top: (none) 6, .toml 1, .template 1)
+- Unclassified: 13 file(s) not represented in the graph (top: (none) 7, .css 2, .toml 1)
 
 ## Summary
-- 2209 nodes · 5820 edges · 128 communities (121 shown, 7 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 269 edges (avg confidence: 0.93)
+- 3129 nodes · 9131 edges · 165 communities (157 shown, 8 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 373 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a1b678e6`
+- Built from commit: `5cf10cdb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- comTransacao
-- pagination.tsx
+- notificacoes.db.test.ts
+- evolution/normalizar.ts
 - routeTree.gen.ts
 - getPoolMotor
 - lucide-react
 - compilerOptions
 - __root.tsx
 - getPool
-- admin.tsx
-- react
+- ParaConfirmar.tsx
+- with
 - cn
 - reports.tsx
 - components.json
@@ -33,36 +33,36 @@
 - Composer.tsx
 - painel-db.mjs
 - iniciar.ts
-- fetch
+- Arquitetura atual do WakeCRM (Wake Club Dashboard)
 - carousel.tsx
 - devDependencies
 - dependencies
 - WakeCRM · motor próprio, sem n8n
-- wf02.tsx
+- formato.ts
 - scripts
-- command.tsx
+- envio-followups.ts
 - admin-ia.ts
 - paraE164
 - class-variance-authority
 - sidebar.tsx
 - Review Focus
 - form.tsx
-- package.json
-- exigirAtendente
+- ok
+- comercial.ts
 - core-rules.cjs
-- followups
-- exigirAdmin
+- criarVendedor
+- admin.ts
 - WakeCRM · Wake Club
-- @tanstack/react-router
-- ingestao.ts
+- admin.tsx
+- registrarMensagem
 - migrar.mjs
 - pipeline.tsx
 - Preparação local
-- server/vendas.ts
+- comTransacao
 - receber.ts
 - distribuicao.db.test.ts
-- minha-fila/fila.ts
-- Qualidade
+- minha-fila.tsx
+- README.md
 - Setup do toolkit e evidência
 - Runbook da virada para o motor próprio
 - n8n-legado/README.md
@@ -72,28 +72,28 @@
 - motor/redator.ts
 - aprovacao.ts
 - motor/qualificador.ts
-- AppShell.tsx
+- Review Focus
 - Conversa.tsx
 - FolhaMotivos.tsx
 - ListaConversas.tsx
-- AdaptadorEvolution
+- vendas-pix.ts
 - sheet.tsx
-- visao-geral.tsx
-- redator.test.ts
-- extrair.mjs
+- Skeleton
+- comprovantes.ts
+- origem-leads.mjs
 - redator.db.test.ts
-- Arquitetura atual do WakeCRM (Wake Club Dashboard)
+- instalar.sh
 - openai.ts
-- MenuUsuario.tsx
-- AlertasOperacao.tsx
+- lib.sh
+- KpisComerciais.tsx
 - qualificador.db.test.ts
 - ref_node_crypto
 - WakeCRM · fases 2 e 3 · IA de volta e follow-up com aprovação
 - Review Focus
 - WakeCRM · fase 4 · vendas, categorias, comissão e painéis em dinheiro
 - prompts.test.ts
-- navigation-menu.tsx
-- breadcrumb.tsx
+- midia.ts
+- varredura.ts
 - 4. Fase B — Login e sessão
 - normalizar.ts
 - 7. Fase E — `/followups`, a tela principal
@@ -102,20 +102,29 @@
 - Review Focus
 - 3. Fase A — Banco
 - Referências de interface (WakeCRM)
-- WakeCRM fase 1 · Atendimento volta · Plano de implementação
-- Histórico da refatoração por oportunidades
+- parado.ts
+- wakecrm
+- etapas.ts
 - VendasSemDono.tsx
-- eslint.config.js
+- instalar.test.sh script
+- WakeCRM · Pipeline por etapa + sinal "parado", varredura de follow-ups e revisão do admin
+- comprovantes.db.test.ts
+- detectar
+- conversas.ts
+- app-eventos.ts
+- WakeCRM · Vendas diretas por Pix lidas do WhatsApp
 - @radix-ui/react-aspect-ratio
-- @radix-ui/react-collapsible
-- vite.config.ts
+- varredura.db.test.ts
+- @tanstack/react-start
+- morrer
 - leads.ts
 - plan(2).md
 - Botão "não atender" — especificação para o front
 - AGENTS.md · WakeCRM (Wake Club)
-- meus-leads.tsx
+- exigirAdmin
 - FASE 7 — NOVA TELA DA ATENDENTE: MINHA FILA
 - O QUE NÃO FAZER
+- eventos-app.ts
 - FASE 5 — CENTRAL ADMINISTRATIVA
 - FASE 3 — CRIAR AUDITORIA DAS IAs
 - FASE 1 — CRIAR O OPPORTUNITY WORKSPACE
@@ -127,6 +136,7 @@
 - FASE 8 — FEEDBACK DO FOLLOWUP APÓS VOLTAR DO WHATSAPP
 - REGRAS DE UX
 - WakeCRM · Wake Club
+- Ondas (paralelismo, `.claude/rules/parallel-subagent-driven-development.md`)
 - FASE 9 — TABELA FOLLOWUP_FEEDBACK
 - FASE 10 — CICLO DE VIDA DO FOLLOWUP
 - FASE 13 — SEPARAR CONTATO DE OPORTUNIDADE
@@ -138,88 +148,118 @@
 - FASE 0 — MAPEAR O ESTADO ATUAL
 - FASE 2 — CRIAR ENDPOINT UNIFICADO DA OPORTUNIDADE
 - Q: vamos fazer a fase 7
+- app-eventos.db.test.ts
+- aprovacao.db.test.ts
+- comprovantes.test.ts
+- instalar.test.sh
 - PERFORMANCE
+- Design e acessibilidade
+- Review Focus
 - ativarPush
+- Review Focus
 - Routes
+- WakeCRM · Visão geral comercial
+- admin-crm.mjs
 - Q: Continuar a refatoracao pela Fase 2 e unificar o carregamento do OpportunityWorkspace
 - Q: O que precisa ser feito no n8n para a Fase 3?
+- auth.ts
+- ingestao.db.test.ts
+- valorEsperado
+- WakeCRM · instalador de produção num comando
+- funil.tsx
+- Waves
+- aviso
+- WakeCRM · interface · temas, densidade e telas de referência
+- 5. Mensagens e atendimento
+- parado.db.test.ts
+- Ritmo de envio: cota espalhada, mais quente primeiro e prazo entre follow-ups
+- Ondas
+- 7. IA e follow-up
+- 9. Kanban e painéis
+- destaque.ts
+- fila-envio.tsx
+- 4. Arquitetura
+- variacao.test.ts
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 286 edges
-2. `getPoolMotor()` - 116 edges
-3. `react` - 81 edges
-4. `lucide-react` - 77 edges
-5. `exigirAdmin` - 71 edges
-6. `comTransacao()` - 62 edges
-7. `getPoolRw()` - 39 edges
-8. `getPool()` - 38 edges
-9. `registrarMensagem()` - 38 edges
-10. `@tanstack/react-router` - 37 edges
+1. `cn()` - 310 edges
+2. `getPoolMotor()` - 162 edges
+3. `react` - 103 edges
+4. `comTransacao()` - 97 edges
+5. `exigirAdmin` - 96 edges
+6. `lucide-react` - 87 edges
+7. `Button` - 70 edges
+8. `telefoneUnico()` - 64 edges
+9. `registrarMensagem()` - 52 edges
+10. `Badge()` - 50 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Comandos` --references--> `check()`  [INFERRED]
-  docs/quality.md → scripts/painel-db.mjs
-- `Lint tipado` --references--> `check()`  [INFERRED]
-  docs/quality.md → scripts/painel-db.mjs
-- `Memória e evidência do harness` --references--> `check()`  [INFERRED]
-  docs/setup.md → scripts/painel-db.mjs
-- `Pendências e próxima entrega` --references--> `check()`  [INFERRED]
-  docs/setup.md → scripts/painel-db.mjs
+- `Layout e revisão` --references--> `conversaAberta()`  [INFERRED]
+  docs/design.md → src/components/shell/navegacao.ts
+- `Handoff (05/11/2026)` --references--> `useSair()`  [INFERRED]
+  docs/superpowers/plans/2026-11-05-wakecrm-interface.md → src/components/shell/useSair.ts
 - `Task 3: Para avaliar (`/aprovar`)` --references--> `validarMotivos()`  [INFERRED]
   docs/superpowers/plans/2026-11-05-wakecrm-interface.md → src/features/aprovacao/motivos.ts
+- `Task 4: Conversa com linha do tempo` --references--> `filtrarConversas()`  [INFERRED]
+  docs/superpowers/plans/2026-11-05-wakecrm-interface.md → src/features/conversas-lista/filtro.ts
+- `Task 7: Atalhos de período e texto de variação` --references--> `FiltroPeriodo()`  [INFERRED]
+  docs/superpowers/plans/2026-11-05-wakecrm-visao-comercial.md → src/features/dinheiro/FiltroPeriodo.tsx
 
 ## Import Cycles
-- None detected.
+- 2-file cycle: `src/server/motor/app-eventos.ts -> src/server/motor/vendas.ts -> src/server/motor/app-eventos.ts`
+- 2-file cycle: `src/server/motor/comprovantes.ts -> src/server/motor/vendas.ts -> src/server/motor/comprovantes.ts`
+- 2-file cycle: `src/server/evolution/normalizar.ts -> src/server/evolution/origem.ts -> src/server/evolution/normalizar.ts`
+- 3-file cycle: `src/server/motor/app-eventos.ts -> src/server/motor/vendas.ts -> src/server/motor/comprovantes.ts -> src/server/motor/app-eventos.ts`
 
-## Communities (128 total, 7 thin omitted)
+## Communities (165 total, 8 thin omitted)
 
-### Community 0 - "comTransacao"
-Cohesion: 0.10
-Nodes (41): AGORA, avaliacoes(), cenario(), db(), eventos(), followup(), SUGERIDO, schemaDecisao (+33 more)
+### Community 0 - "notificacoes.db.test.ts"
+Cohesion: 0.17
+Nodes (13): agruparNotificacoes(), avisoDeFollowup(), avisoPendente(), avisos(), estado(), esvaziarFila(), evento(), leadCom() (+5 more)
 
-### Community 1 - "pagination.tsx"
-Cohesion: 0.20
-Nodes (9): ButtonProps, Pagination(), PaginationContent, PaginationEllipsis(), PaginationItem, PaginationLink(), PaginationLinkProps, PaginationNext() (+1 more)
+### Community 1 - "evolution/normalizar.ts"
+Cohesion: 0.07
+Nodes (52): Task 2: Origem da conversa no adaptador da Evolution, ConfigEvolution, criarAdaptadorEvolution(), baixarMidia(), enviar(), estadoConexao(), pedidoDeEnvio(), recusaAntesDoEnvio() (+44 more)
 
 ### Community 2 - "routeTree.gen.ts"
 Cohesion: 0.06
-Nodes (47): getRouter(), Route, segredoValido(), Route, Route, Route, Route, Route (+39 more)
+Nodes (38): getRouter(), Route, AdminRoute, ApiMidiaMensagemIdRoute, ApiPushEnviarRoute, ApiWebhooksEvolutionRoute, ApiWebhooksVendasRoute, AprovarRoute (+30 more)
 
 ### Community 3 - "getPoolMotor"
-Cohesion: 0.11
-Nodes (23): Base existente — não recriar, Task 2: Migrações, role do motor e banco de teste, ref_bun_test, ref_node_child_process, db(), getPoolMotor(), bancoTesteAtivo, avisos() (+15 more)
+Cohesion: 0.08
+Nodes (47): Base existente — não recriar, Organização do código, Shell, navegação e preferências, Lint tipado, Regras de base, 5. Armadilhas que já custaram tempo neste repositório, foto(), db() (+39 more)
 
 ### Community 4 - "lucide-react"
-Cohesion: 0.10
-Nodes (32): lucide-react, @tanstack/react-query, CHAVE_PAINEL_IA, Item(), PainelIa(), CHAVE_RITMO, MODOS, Ritmo() (+24 more)
+Cohesion: 0.07
+Nodes (69): Task 5: Meta de vendas configurável, lucide-react, @tanstack/react-query, Input, CHAVE_RITMO, MODOS, Ritmo(), CHAVE_FILA (+61 more)
 
 ### Community 5 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowImportingTsExtensions, jsx, lib, module, moduleResolution, noEmit, noFallthroughCasesInSwitch (+10 more)
 
 ### Community 6 - "__root.tsx"
-Cohesion: 0.06
-Nodes (42): Design e acessibilidade, Direção, Interação, Layout e revisão, Manutenção, Modo e densidade, Referências visuais, Regras de contraste (medidas) (+34 more)
+Cohesion: 0.09
+Nodes (31): Decisões deste plano, Task 1: Tokens, temas, densidade e preferências, PwaRegistrar(), corDoAvatar(), iniciais(), Toaster(), ToasterProps, TamanhoInterface() (+23 more)
 
 ### Community 7 - "getPool"
+Cohesion: 0.16
+Nodes (20): getMensagens, iso(), Mensagem, CategoriaTimeline, DadosOpportunityWorkspace, EventoBase, EventoTimeline, FiltroTimeline (+12 more)
+
+### Community 8 - "ParaConfirmar.tsx"
 Cohesion: 0.11
-Nodes (31): InboxPage(), Route, Conversa, Direcao, getConversas, getLinhaDoTempo, getMensagens, iso() (+23 more)
+Nodes (45): DialogContent, DialogDescription, DialogFooter(), DialogHeader(), DialogOverlay, DialogTitle, BotaoVarredura(), motivoBloqueio() (+37 more)
 
-### Community 8 - "admin.tsx"
-Cohesion: 0.08
-Nodes (31): CardDescription, src_components_ui_dialog_dialog, DialogContent, DialogDescription, DialogFooter(), DialogHeader(), DialogTitle, src_components_ui_dialog_dialogtrigger (+23 more)
-
-### Community 9 - "react"
-Cohesion: 0.18
-Nodes (18): react, Input, Label, labelVariants, Switch, Table, TableBody, TableCell (+10 more)
+### Community 9 - "with"
+Cohesion: 0.06
+Nodes (38): permissions, runs-on, steps, env, IMAGE_NAME, REGISTRY, jobs, check (+30 more)
 
 ### Community 10 - "cn"
-Cohesion: 0.04
-Nodes (59): input-otp, @radix-ui/react-accordion, @radix-ui/react-avatar, @radix-ui/react-context-menu, @radix-ui/react-hover-card, @radix-ui/react-menubar, @radix-ui/react-progress, @radix-ui/react-slider (+51 more)
+Cohesion: 0.03
+Nodes (93): @radix-ui/react-radio-group, react, AbasPilula(), AccordionContent, AccordionItem, AccordionTrigger, Alert, AlertDescription (+85 more)
 
 ### Community 11 - "reports.tsx"
-Cohesion: 0.08
-Nodes (27): recharts, ChartConfig, ChartContainer, ChartContext, ChartContextProps, ChartLegendContent, ChartTooltipContent, getPayloadConfigFromPayload() (+19 more)
+Cohesion: 0.05
+Nodes (46): Task 3: Gráficos, Abordagens consideradas, Componentes, Cor, Decisões do agente (corrigíveis), Decisões do dono, Deixado para o construtor, Design system Nova Digital e redesign visual da WakeCRM (+38 more)
 
 ### Community 12 - "components.json"
 Cohesion: 0.11
@@ -230,267 +270,252 @@ Cohesion: 0.18
 Nodes (10): 0. O contexto em cinco parágrafos, 10. Variáveis de ambiente, 11. Armadilhas conhecidas (todas já custaram tempo aqui), 12. Resumo do contrato com o n8n, 1. O que já existe (não recriar), 2. O que construir, 8. Fase F — `/meus-leads`, 9. Fase G — `/admin` (+2 more)
 
 ### Community 14 - "Composer.tsx"
-Cohesion: 0.11
-Nodes (19): Task 12: Envio pelo app, 1. Objetivo, 2. Tokens e temas **[construtor]**, 3. Shell e navegação **[construtor, a partir das referências]**, 4. Telas (todas seguem a imagem indicada em `docs/ref/README.md`), 5. Fora de escopo, 6. Testes, WakeCRM · interface · temas, densidade e telas de referência (+11 more)
+Cohesion: 0.05
+Nodes (56): Task 12: Envio pelo app, Task 7: Moldura da WakeCRM, AppShell(), BarraInferior(), BarraLateral(), exato(), linkNav(), useItensNav() (+48 more)
 
 ### Community 15 - "painel-db.mjs"
-Cohesion: 0.22
-Nodes (14): apply(), AQUI, check(), conectar(), cor, diagnosticarConexao(), exigir(), linha() (+6 more)
+Cohesion: 0.24
+Nodes (13): apply(), AQUI, check(), conectar(), cor, diagnosticarConexao(), exigir(), linha() (+5 more)
 
 ### Community 16 - "iniciar.ts"
-Cohesion: 0.08
-Nodes (48): Motor, Módulos server-only, Handoff (05/11/2026), Task 8: Admin (Ritmo e IA) e ligação das tarefas, registrarExecucao(), enviarMensagem, obterAdaptador(), ErroEnvio (+40 more)
+Cohesion: 0.09
+Nodes (44): Motor, Módulos server-only, Estratégia de testes, Handoff (05/11/2026), Task 15: Boot do motor, documentação e verificação final, Task 8: Detector "parado" e pagamento pendente, registrarExecucao(), chaveDeOrdemEvolution() (+36 more)
 
-### Community 17 - "fetch"
-Cohesion: 0.21
-Nodes (10): Stack e execução, 2. Cliente de IA **[construtor]**, consumeLastCapturedError(), renderErrorPage(), fetch(), getServerEntry(), isH3SwallowedErrorBody(), normalizeCatastrophicSsrResponse() (+2 more)
+### Community 17 - "Arquitetura atual do WakeCRM (Wake Club Dashboard)"
+Cohesion: 0.07
+Nodes (32): Arquitetura atual do WakeCRM (Wake Club Dashboard), Base existente e regras vigentes do painel, Ciclo de vida do follow-up, Contexto do sistema, Entidades da equipe, Entidades do CRM, Estado das fases, Estado validado na Fase 0 (histórico) (+24 more)
 
 ### Community 18 - "carousel.tsx"
-Cohesion: 0.17
-Nodes (14): embla-carousel-react, Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps, CarouselItem, CarouselNext (+6 more)
+Cohesion: 0.19
+Nodes (13): Carousel, CarouselApi, CarouselContent, CarouselContext, CarouselContextProps, CarouselItem, CarouselNext, CarouselOptions (+5 more)
 
 ### Community 19 - "devDependencies"
-Cohesion: 0.09
-Nodes (23): devDependencies, eslint, eslint-config-prettier, eslint-import-resolver-typescript, @eslint/js, eslint-plugin-import-x, eslint-plugin-prettier, eslint-plugin-react-hooks (+15 more)
+Cohesion: 0.05
+Nodes (41): camadasUi, testFiles, devDependencies, eslint@^9.32.0, eslint-config-prettier@^10.1.1, eslint-import-resolver-typescript@^4.4.5, @eslint/js@^9.32.0, eslint-plugin-import-x@^4.17.1 (+33 more)
 
 ### Community 20 - "dependencies"
-Cohesion: 0.04
-Nodes (55): dependencies, bcryptjs, class-variance-authority, clsx, cmdk, date-fns, embla-carousel-react, @hookform/resolvers (+47 more)
+Cohesion: 0.03
+Nodes (82): dependencies, clsx@^2.1.1, cmdk@^1.1.1, date-fns@^4.1.0, embla-carousel-react@^8.6.0, @hookform/resolvers@^5.2.2, input-otp@^1.4.2, lucide-react@^0.575.0 (+74 more)
 
 ### Community 21 - "WakeCRM · motor próprio, sem n8n"
-Cohesion: 0.05
-Nodes (37): 10. Fases, 11. Pendências que dependem de dado real, 12. Deixado para o construtor, 1. Intenção, 2. Esta decisão substitui regras anteriores, 3. Objetivos, não-objetivos, anti-objetivos, 4.1 Fila de entrada (webhooks), 4.2 Tarefas agendadas (+29 more)
+Cohesion: 0.15
+Nodes (13): 10. Fases, 11. Pendências que dependem de dado real, 12. Deixado para o construtor, 1. Intenção, 2. Esta decisão substitui regras anteriores, 3. Objetivos, não-objetivos, anti-objetivos, 6. Distribuição de leads, 8.1 Webhook de vendas (+5 more)
 
-### Community 22 - "wf02.tsx"
-Cohesion: 0.07
-Nodes (48): AvatarIniciais(), corDoAvatar(), iniciais(), TAMANHOS, ChipTemperatura(), ESTILO, Temperatura, src_components_ui_tabs_tabs (+40 more)
+### Community 22 - "formato.ts"
+Cohesion: 0.06
+Nodes (63): Task 13: Pipeline — colunas novas e informação do aluno nos cards, Task 9: Pipeline redesenhado, iniciais(), PilhaAvatares(), Contador(), ChipTemperatura(), ESTILO, Temperatura (+55 more)
 
 ### Community 23 - "scripts"
-Cohesion: 0.12
-Nodes (17): scripts, build, build:dev, check, db:apply, db:check, db:migrate, dev (+9 more)
+Cohesion: 0.11
+Nodes (19): scripts, build, build:dev, check, db:admin, db:apply, db:check, db:migrate (+11 more)
 
-### Community 24 - "command.tsx"
-Cohesion: 0.18
-Nodes (9): cmdk, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator (+1 more)
+### Community 24 - "envio-followups.ts"
+Cohesion: 0.13
+Nodes (31): Ritmo, cota, janela e intervalo, Task 6: Envio dos aprovados, Self-review, Task 11: Tela "Fila de envio" (admin), Task 9: Ritmo, expiração e envio com prioridade, cota de envios e reconferência, Mudanças, ClienteDb, FilaEnvio (+23 more)
 
 ### Community 25 - "admin-ia.ts"
-Cohesion: 0.13
-Nodes (21): aplicarRitmo(), db(), definirRitmoAdmin, entradaRitmo, getPainelIa, lerPainelIa(), lerRitmoAdmin(), PainelIa (+13 more)
-
-### Community 26 - "paraE164"
-Cohesion: 0.38
-Nodes (5): 4. Cruzamento e categoria **[design §8.2, §8.3]**, O que precisa do dono, registrarMovimento(), ehOptOut(), paraE164()
+Cohesion: 0.19
+Nodes (13): CHAVE_PAINEL_IA, Item(), PainelIa(), aplicarRitmo(), definirRitmoAdmin, entradaRitmo, getPainelIa, lerPainelIa() (+5 more)
 
 ### Community 27 - "class-variance-authority"
-Cohesion: 0.18
-Nodes (12): class-variance-authority, @radix-ui/react-toggle, @radix-ui/react-toggle-group, Alert, AlertDescription, AlertTitle, alertVariants, ToggleGroup (+4 more)
+Cohesion: 0.21
+Nodes (11): class-variance-authority@^0.7.1, @radix-ui/react-toggle@^1.1.10, @radix-ui/react-toggle-group@^1.1.11, class-variance-authority, @radix-ui/react-toggle, @radix-ui/react-toggle-group, ToggleGroup, ToggleGroupContext (+3 more)
 
 ### Community 28 - "sidebar.tsx"
 Cohesion: 0.07
-Nodes (33): Separator, Sidebar, SidebarContent, SidebarContext, SidebarContextProps, SidebarFooter, SidebarGroup, SidebarGroupAction (+25 more)
+Nodes (28): SidebarContent, SidebarContext, SidebarContextProps, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel (+20 more)
 
 ### Community 29 - "Review Focus"
-Cohesion: 0.15
-Nodes (13): Review Focus, Task 11: Respostas rápidas em `/templates`, Task 14: Corte na virada, Task 15: Documentação e fechamento, Task 1: Legado n8n e regras de dados, Task 3: Endpoints de webhook (gravar bruto), Task 4: Fila de entrada e agenda do motor, Task 5: Contrato do adaptador Evolution (+5 more)
+Cohesion: 0.12
+Nodes (17): Decisões deste plano (construtor), Global Constraints, Handoff (04/11/2026), Review Focus, Task 11: Respostas rápidas em `/templates`, Task 13 (BLOQUEADA): Adaptador Evolution Go a partir de eventos reais, Task 14: Corte na virada, Task 15: Documentação e fechamento (+9 more)
 
 ### Community 30 - "form.tsx"
-Cohesion: 0.19
-Nodes (12): @radix-ui/react-label, react-hook-form, FormControl, FormDescription, FormFieldContext, FormFieldContextValue, FormItem, FormItemContext (+4 more)
+Cohesion: 0.14
+Nodes (16): @radix-ui/react-label@^2.1.8, @radix-ui/react-slot@^1.2.4, react-hook-form@^7.71.2, @radix-ui/react-label, @radix-ui/react-slot, react-hook-form, FormControl, FormDescription (+8 more)
 
-### Community 31 - "package.json"
-Cohesion: 0.07
-Nodes (29): name, private, sideEffects, type, clsx, date-fns, eslint-config-prettier, @hookform/resolvers (+21 more)
+### Community 31 - "ok"
+Cohesion: 0.14
+Nodes (28): admin(), ao_sair(), aplicar_banco(), arquivo_env(), aviso_crm_parado(), banco(), checar_banco(), checar_dependentes() (+20 more)
 
-### Community 32 - "exigirAtendente"
-Cohesion: 0.23
-Nodes (11): FollowupsPage(), abrirNoWhatsApp(), Route, MinhaFilaPage(), abrirNoWhatsApp(), Route, exigirAtendente, iso() (+3 more)
+### Community 32 - "comercial.ts"
+Cohesion: 0.16
+Nodes (23): Task 6: Servidor do resumo comercial, lerMonitorFila(), AnuncioLinha, CANAIS, Comparado, dia(), diasDoPeriodo(), EtapaFunil (+15 more)
 
 ### Community 33 - "core-rules.cjs"
-Cohesion: 0.19
-Nodes (13): {
-  BANNED_CONSOLE_METHODS,
-  DEFAULT_MAX_LINES,
-  fileName,
-  isBaselineIgnored,
-  isCheckableSourceFile,
-  isTestFile,
-}, maxLines, noDirectConsole, noDirectDataAccess, {
-  maxLines,
-  noDirectConsole,
-  noDirectDataAccess,
-}, BANNED_CONSOLE_METHODS, eslint_rules_utils_default_max_lines, fileName() (+5 more)
+Cohesion: 0.23
+Nodes (10): maxLines, noDirectConsole, noDirectDataAccess, BANNED_CONSOLE_METHODS, fileName(), IGNORED_PATH_SEGMENTS, isBaselineIgnored(), isCheckableSourceFile() (+2 more)
 
-### Community 34 - "followups"
-Cohesion: 0.24
-Nodes (10): Entidades da equipe, Entidades do CRM, Modelo de dados, `painel_ro`, `painel_rw`, Relações principais, Roles e privilégios, `wakecrm_motor` (+2 more)
+### Community 34 - "criarVendedor"
+Cohesion: 0.14
+Nodes (18): criarVendedor(), avisos(), Cenario, cenario(), db(), eventos(), followup(), leadComEnvioRecente() (+10 more)
 
-### Community 35 - "exigirAdmin"
-Cohesion: 0.06
-Nodes (57): Organização do código, Shell, navegação e preferências, bcryptjs, @tanstack/react-start, zod, DonoDoLead(), PrecoHora(), Route (+49 more)
+### Community 35 - "admin.ts"
+Cohesion: 0.22
+Nodes (9): alterarAtendenteSchema, AparelhoAdmin, criarAtendenteSchema, getPainelAdmin, iso(), LabelDisponivelAdmin, numeroOuNulo(), PainelAdmin (+1 more)
 
 ### Community 36 - "WakeCRM · Wake Club"
-Cohesion: 0.20
-Nodes (10): Fluxos que existem hoje, Fora de escopo, Manutenção, Pendências, Problema e objetivo, Próxima entrega, Público e papéis, Requisitos permanentes (+2 more)
-
-### Community 37 - "@tanstack/react-router"
 Cohesion: 0.13
-Nodes (19): sonner, @tanstack/react-router, Button, Calendar(), CalendarDayButton(), Card, CardContent, CardFooter (+11 more)
+Nodes (15): Fluxos que existem hoje, Fora de escopo, Histórico da refatoração por oportunidades, Leitura prática das fases, Mandato atual, Manutenção, O que precisa do dono, Pendências (+7 more)
 
-### Community 38 - "ingestao.ts"
-Cohesion: 0.07
-Nodes (35): src_server_db_poolclient, linhas(), EnvioApp, gravarEnvio(), MIME_DOCUMENTO, podeEnviar(), schemaEnvio, textoDoEnvio() (+27 more)
+### Community 37 - "admin.tsx"
+Cohesion: 0.11
+Nodes (49): sonner, Badge(), BadgeProps, badgeVariants, Button, Card, CardContent, CardDescription (+41 more)
+
+### Community 38 - "registrarMensagem"
+Cohesion: 0.10
+Nodes (23): Task 6: Ingestão e leitores antigos nas etapas novas, linhas(), enviarMensagem, EnvioApp, envioDisponivel, gravarEnvio(), MIME_DOCUMENTO, podeEnviar() (+15 more)
 
 ### Community 39 - "migrar.mjs"
-Cohesion: 0.21
-Nodes (11): Git e colaboração, Handoff (05/11/2026), Imagem Docker, pg, argumentoAte(), carregarEnv(), garantirRoleMotor(), main() (+3 more)
+Cohesion: 0.43
+Nodes (6): argumentoAte(), carregarEnv(), garantirRoleMotor(), main(), PASTA, RAIZ
 
 ### Community 40 - "pipeline.tsx"
-Cohesion: 0.15
-Nodes (19): src_components_ui_select_select, SelectContent, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger (+11 more)
+Cohesion: 0.17
+Nodes (26): ChipStatus(), SelectContent, SelectItem, SelectScrollDownButton, SelectScrollUpButton, SelectTrigger, DonoDoLead(), MOTIVO (+18 more)
 
 ### Community 41 - "Preparação local"
-Cohesion: 0.25
-Nodes (8): Agentes, Banco, Onde olhar, Preparação local, Primeira execução, Problemas conhecidos, Pré-requisitos, Verificar
+Cohesion: 0.22
+Nodes (9): Agentes, Banco, Instalador de produção (`deploy/`), Onde olhar, Preparação local, Primeira execução, Problemas conhecidos, Pré-requisitos (+1 more)
 
-### Community 42 - "server/vendas.ts"
-Cohesion: 0.11
-Nodes (29): estornoPosFechamento(), vendaAtrasada(), aplicarVinculo(), criarProcessadorVendas(), cruzar(), db(), eventos(), lerVenda() (+21 more)
+### Community 42 - "comTransacao"
+Cohesion: 0.06
+Nodes (64): Task 3: Motor `comprovantes`, Task 5: Consultas novas da Visão geral (WakeCRM), agora, db(), lead(), mensagem(), origem(), outubro (+56 more)
 
 ### Community 43 - "receber.ts"
-Cohesion: 0.24
-Nodes (11): Route, Route, getPoolWebhook(), chaveDeOrdemEvolution(), enfileirar(), grandeDemais(), naoEncontrado(), Origem (+3 more)
+Cohesion: 0.15
+Nodes (15): Responsabilidade dos dados (WakeCRM), Task 3: Endpoints de webhook (gravar bruto), Route, Route, getPoolWebhook(), db(), followup(), leadDe() (+7 more)
 
 ### Community 44 - "distribuicao.db.test.ts"
-Cohesion: 0.19
-Nodes (16): Task 10: Super admin da fase 1, desativarTodos(), atribuir(), atribuirSeSemDono(), carregarVendedores(), corrigirDono(), atribuir(), db() (+8 more)
+Cohesion: 0.17
+Nodes (17): Task 10: Super admin da fase 1, DonoDoLeadInfo, MonitorFila, reprocessarEvento, reprocessarOuFalhar(), atribuir(), atribuirSeSemDono(), carregarVendedores() (+9 more)
 
-### Community 45 - "minha-fila/fila.ts"
-Cohesion: 0.27
-Nodes (8): classificar(), diaEmSaoPaulo(), horasDesde(), ItemMinhaFila, MinhaFilaOrganizada, organizarMinhaFila(), SecaoMinhaFila, LeadFilaOperacional
+### Community 45 - "minha-fila.tsx"
+Cohesion: 0.14
+Nodes (22): classificar(), diaEmSaoPaulo(), horasDesde(), ItemMinhaFila, MinhaFilaOrganizada, organizarMinhaFila(), SecaoMinhaFila, abrirNoWhatsApp() (+14 more)
 
-### Community 46 - "Qualidade"
-Cohesion: 0.22
-Nodes (8): Avaliação do harness, Comandos, Dependências e entrega, Lint tipado, Qualidade, Regras de base, Revisão de segurança, Revisão depois de implementar ou corrigir
+### Community 46 - "README.md"
+Cohesion: 0.14
+Nodes (6): Avaliação do harness, Comandos, Dependências e entrega, Qualidade, Revisão de segurança, Revisão depois de implementar ou corrigir
 
 ### Community 47 - "Setup do toolkit e evidência"
 Cohesion: 0.25
 Nodes (8): Checagens, Componentes, Decisões e fontes, Documentação criada, Fonte e contexto, Memória e evidência do harness, Pendências e próxima entrega, Setup do toolkit e evidência
 
 ### Community 48 - "Runbook da virada para o motor próprio"
-Cohesion: 0.25
-Nodes (7): Endpoint do webhook da Evolution, Passos, Portões da Task 13 (antes de publicar o adaptador), Pré-checagem do corte, Runbook da virada para o motor próprio, Se algo der errado antes do passo 9, Variáveis de ambiente novas
+Cohesion: 0.22
+Nodes (9): Caminho principal: o instalador, Endpoint do webhook da Evolution, Ligar e desligar o motor, Passos, Portões da Task 13 (antes de publicar o adaptador), Pré-checagem do corte, Runbook da virada para o motor próprio, Se algo der errado antes do passo 9 (+1 more)
 
 ### Community 52 - "dinheiro.ts"
-Cohesion: 0.11
-Nodes (30): CATEGORIAS, db(), precoHora(), vendedor(), dia, getPainelVendedor, getRankingSemanal, getResumoDinheiro (+22 more)
+Cohesion: 0.14
+Nodes (24): CardDegrade(), Mini(), PainelVendedor(), RankingSemanal(), AcaoRapida(), InicioPage(), listarFilaAprovacao, CATEGORIAS (+16 more)
 
 ### Community 53 - "motor/redator.ts"
-Cohesion: 0.12
-Nodes (26): Ritmo, cota, janela e intervalo, Task 6: Envio dos aprovados, blocoAvaliacoes(), ETAPAS_CONCRETAS, formatarAvaliacoes(), linhaAvaliacao(), PERMITIDOS, aplicar() (+18 more)
+Cohesion: 0.10
+Nodes (39): Linha de base (regras herdadas em `warn`), Task 5: Porteiro, redator, cota, ritmo e expiração, Task 7a: Redator — revisões do admin, objetivo, validade e sem cota de preparo, carimboValido(), blocoRevisoes(), comAvaliacoes(), conversaDe(), decidir() (+31 more)
 
 ### Community 54 - "aprovacao.ts"
 Cohesion: 0.14
-Nodes (22): BotaoRedondo(), TEMPERATURAS, Decisao, src_features_aprovacao_motivos_motivos_envio, src_features_aprovacao_motivos_motivos_recusa, BotaoRedondo(), Sugestao, SugestaoDaConversa() (+14 more)
+Nodes (23): Task 7b: Decisão da atendente e revisão do admin (servidor), zod, AprovarPage(), AtalhosAdmin(), Pendente, RevisarDecisoesPage(), CardAprovacao, comum (+15 more)
 
 ### Community 55 - "motor/qualificador.ts"
-Cohesion: 0.15
-Nodes (20): SCHEMA, SISTEMA, VERSAO_PROMPT, carimboValido(), Contexto, ETIQUETAS, gravar(), LinhaLead (+12 more)
+Cohesion: 0.17
+Nodes (18): Task 5: Prompts e qualificador nas etapas novas, etiquetaDaIa(), SCHEMA, SISTEMA, VERSAO_PROMPT, Contexto, gravar(), LinhaLead (+10 more)
 
-### Community 56 - "AppShell.tsx"
-Cohesion: 0.19
-Nodes (13): Componentes, Global Constraints, WakeCRM interface · temas, densidade e telas de referência · Plano, AppShell(), BarraInferior(), BarraLateral(), MenuUsuario(), abasCelularAdmin (+5 more)
+### Community 56 - "Review Focus"
+Cohesion: 0.17
+Nodes (11): Global Constraints, Handoff (05/11/2026), Review Focus, Task 2: Shell e navegação, Task 3: Para avaliar (`/aprovar`), Task 4: Conversa com linha do tempo, Task 5: Configurações e operação, Equipe, Task 6: Visão geral (+3 more)
 
 ### Community 57 - "Conversa.tsx"
-Cohesion: 0.22
-Nodes (14): Bolha(), MensagemConversa, Conversa(), ICONE_CHIP, LinhaDoTempoChips(), ChipLinha, dataDoChip(), EventoLinha (+6 more)
+Cohesion: 0.17
+Nodes (23): SheetHeader(), Bolha(), Entrega(), MensagemConversa, Conversa(), ICONE_CHIP, LinhaDoTempoChips(), ChipLinha (+15 more)
 
 ### Community 58 - "FolhaMotivos.tsx"
-Cohesion: 0.18
-Nodes (13): vaul, Drawer(), DrawerContent, DrawerDescription, DrawerFooter(), DrawerHeader(), DrawerOverlay, DrawerTitle (+5 more)
+Cohesion: 0.19
+Nodes (17): Drawer(), DrawerContent, DrawerDescription, DrawerFooter(), DrawerHeader(), DrawerOverlay, DrawerTitle, FolhaMotivos() (+9 more)
 
 ### Community 59 - "ListaConversas.tsx"
-Cohesion: 0.19
-Nodes (12): filtrarConversas(), FiltroConversa, ItemConversa, normalizar(), PASSA, LISTA, CHIPS, ListaConversas() (+4 more)
+Cohesion: 0.16
+Nodes (16): leadSemConversa(), filtrarConversas(), FiltroConversa, ItemConversa, normalizar(), PASSA, ids(), LISTA (+8 more)
 
-### Community 60 - "AdaptadorEvolution"
-Cohesion: 0.18
-Nodes (10): Estratégia de testes, Handoff (04/11/2026), Task 13 (BLOQUEADA): Adaptador Evolution Go a partir de eventos reais, Decisões deste plano, Global Constraints, Task 2: Transcrição (porta do WF-11), WakeCRM fases 2 e 3 · IA de volta e follow-up com aprovação · Plano, AdaptadorEvolution (+2 more)
+### Community 60 - "vendas-pix.ts"
+Cohesion: 0.14
+Nodes (25): aplicarConfirmacao(), aplicarRecusa(), aplicarRepetida(), desfazerDireta(), ehRepetida(), evento(), fecharComo(), iso() (+17 more)
 
 ### Community 61 - "sheet.tsx"
-Cohesion: 0.17
-Nodes (13): @radix-ui/react-dialog, useSair(), src_components_ui_sheet_sheet, SheetContent, SheetContentProps, SheetDescription, SheetFooter(), SheetHeader() (+5 more)
-
-### Community 62 - "visao-geral.tsx"
-Cohesion: 0.28
-Nodes (9): Skeleton(), percentuaisPorMaiorResto(), textoPercentual(), DesempenhoVendedores(), MEDALHA, CATEGORIAS, SEM_DONO, VendasPorCategoria() (+1 more)
-
-### Community 63 - "redator.test.ts"
 Cohesion: 0.25
-Nodes (13): Linha de base (regras herdadas em `warn`), Task 5: Porteiro, redator, cota, ritmo e expiração, comAvaliacoes(), conversaDe(), decidir(), src_server_motor_redator_linhafollowup, modoDoFollowup(), montarPromptPorteiro() (+5 more)
+Nodes (11): useSair(), SheetContent, SheetContentProps, SheetDescription, SheetFooter(), SheetOverlay, SheetTitle, sheetVariants (+3 more)
 
-### Community 64 - "extrair.mjs"
+### Community 62 - "Skeleton"
+Cohesion: 0.13
+Nodes (25): Task 8: Visão geral redesenhada, @tanstack/react-router, Skeleton(), percentuaisPorMaiorResto(), textoPercentual(), Alerta, AlertasOperacao(), Destino (+17 more)
+
+### Community 63 - "comprovantes.ts"
 Cohesion: 0.14
-Nodes (10): eslint, ref_node_path, ref_node_url, prettier, dataAccess, ruleTester, testFilenames, ALVOS (+2 more)
+Nodes (23): SCHEMA_HORAS, SCHEMA_LEITURA, SISTEMA_HORAS, SISTEMA_LEITURA, VERSAO_PROMPT, acharParecido(), acharRepetido(), dataDeBrasilia() (+15 more)
+
+### Community 64 - "origem-leads.mjs"
+Cohesion: 0.22
+Nodes (6): carregarEnv(), main(), RAIZ, dataAccess, ruleTester, testFilenames
 
 ### Community 65 - "redator.db.test.ts"
-Cohesion: 0.20
-Nodes (12): SCHEMA, SISTEMA, VERSAO_PROMPT, carimbo(), db(), eventos(), followup(), gastarCota() (+4 more)
+Cohesion: 0.15
+Nodes (16): SCHEMA, SISTEMA, VERSAO_PROMPT, SCHEMA, SISTEMA, VERSAO_PROMPT, adiarOsOutros(), carimbo() (+8 more)
 
-### Community 66 - "Arquitetura atual do WakeCRM (Wake Club Dashboard)"
-Cohesion: 0.14
-Nodes (14): Arquitetura atual do WakeCRM (Wake Club Dashboard), Base existente e regras vigentes do painel, Ciclo de vida do follow-up, Contexto do sistema, Estado das fases, Estado validado na Fase 0 (histórico), Fila de aprovação e avaliações, Fluxo de uma conversa até a ação humana (legado) (+6 more)
+### Community 66 - "instalar.sh"
+Cohesion: 0.13
+Nodes (14): config_portainer(), endpoint_do_swarm(), endpoint_por_swarm(), id_swarm_json(), imagem_base(), major_postgres(), mascarar(), portainer_api() (+6 more)
 
 ### Community 67 - "openai.ts"
-Cohesion: 0.19
-Nodes (10): IA, Task 1: Migração 0004, cliente de IA, prompts e valor esperado, ErroIa, FetchFn, pedir(), tentar(), Chamada, conteudo() (+2 more)
-
-### Community 68 - "MenuUsuario.tsx"
 Cohesion: 0.18
-Nodes (12): @radix-ui/react-dropdown-menu, src_components_ui_dropdown_menu_dropdownmenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioItem, DropdownMenuSeparator (+4 more)
+Nodes (15): IA, anexoSuportado(), conteudoUsuario(), ErroIa, FetchFn, IMAGENS_ACEITAS, mimeBase(), pedir() (+7 more)
 
-### Community 69 - "AlertasOperacao.tsx"
-Cohesion: 0.26
-Nodes (10): FechamentoMes(), diaSP(), mesAnterior(), rotuloMes(), Alerta, AlertasOperacao(), montar(), Kpis() (+2 more)
+### Community 68 - "lib.sh"
+Cohesion: 0.16
+Nodes (15): codigo_webhook(), conferir(), stack_publicavel(), _cor(), esperar_ate(), gerar_segredo(), passo(), rede_attachable() (+7 more)
+
+### Community 69 - "KpisComerciais.tsx"
+Cohesion: 0.10
+Nodes (26): Task 8: Tela da Visão geral comercial, Design system Nova Digital e redesign da WakeCRM — plano de implementação, Global Constraints, Mapa de arquivos, Review Focus, CartaoTarefas(), RenderLinkTarefa, Tarefa (+18 more)
 
 ### Community 70 - "qualificador.db.test.ts"
-Cohesion: 0.23
-Nodes (8): clienteIaFalso(), PedidoChat, PedidoTranscricao, carimbo(), db(), eventos(), lead(), minutosAte()
+Cohesion: 0.08
+Nodes (25): Decisões deste plano, Global Constraints, Task 2: Transcrição (porta do WF-11), WakeCRM fases 2 e 3 · IA de volta e follow-up com aprovação · Plano, AdaptadorEvolution, clienteIaFalso(), ClienteIa, PedidoChat (+17 more)
 
 ### Community 71 - "ref_node_crypto"
-Cohesion: 0.19
-Nodes (10): Rotas e superfícies HTTP, ref_node_crypto, web-push, payloadSchema, testarNotificacaoDaAtendente, entregarPush(), Inscricao, mensagemDoErro() (+2 more)
+Cohesion: 0.23
+Nodes (10): Task 9: Push pelo motor (porta do WF-09) e aviso de mensagem nova, payloadSchema, Route, segredoValido(), entregarPush(), Inscricao, mensagemDoErro(), PayloadPush (+2 more)
 
 ### Community 72 - "WakeCRM · fases 2 e 3 · IA de volta e follow-up com aprovação"
-Cohesion: 0.17
-Nodes (11): 10. Telas e navegação, 11. Fora de escopo, 12. Testes exigidos, 1. Objetivo, 3. Transcrição (porta do WF-11), 4. Qualificador (porta do WF-02 + `horas_estimadas`), 6. Porteiro e redator (porta do WF-03), 7. Modos de ritmo **[design §7.3 + construtor]** (+3 more)
+Cohesion: 0.14
+Nodes (13): 10. Telas e navegação, 11. Fora de escopo, 12. Testes exigidos, 1. Objetivo, 2. Cliente de IA **[construtor]**, 3. Transcrição (porta do WF-11), 4. Qualificador (porta do WF-02 + `horas_estimadas`), 5. Ciclo de vida do follow-up (fase 3) **[construtor]** (+5 more)
 
 ### Community 73 - "Review Focus"
 Cohesion: 0.18
 Nodes (10): Global Constraints, Handoff (05/11/2026), Review Focus, Task 1: Migração 0005 e regras puras, Task 2: Processador de vendas, cruzamento e vínculo manual, Task 3: Fechamento do dia 10 e lançamentos, Task 4: Resumo em dinheiro e painel do vendedor, Task 5: Telas de dinheiro (+2 more)
 
 ### Community 74 - "WakeCRM · fase 4 · vendas, categorias, comissão e painéis em dinheiro"
-Cohesion: 0.20
-Nodes (9): 1. Objetivo, 2. Webhook de vendas (provisório) **[construtor]**, 3. Tabela `vendas` (migração `0005_vendas.sql`) **[construtor]**, 5. Estorno **[design §8.4]**, 6. Fechamento no dia 10 **[design §8.4 + construtor]**, 7. Painéis em dinheiro **[design §9]**, 8. Fora de escopo, 9. Testes (+1 more)
+Cohesion: 0.18
+Nodes (10): 1. Objetivo, 2. Webhook de vendas (provisório) **[construtor]**, 3. Tabela `vendas` (migração `0005_vendas.sql`) **[construtor]**, 4. Cruzamento e categoria **[design §8.2, §8.3]**, 5. Estorno **[design §8.4]**, 6. Fechamento no dia 10 **[design §8.4 + construtor]**, 7. Painéis em dinheiro **[design §9]**, 8. Fora de escopo (+2 more)
 
 ### Community 75 - "prompts.test.ts"
-Cohesion: 0.28
-Nodes (7): ref_node_fs, SCHEMA, SISTEMA, VERSAO_PROMPT, no(), schema(), sistema()
+Cohesion: 0.83
+Nodes (3): no(), schema(), sistema()
 
-### Community 76 - "navigation-menu.tsx"
-Cohesion: 0.25
-Nodes (8): @radix-ui/react-navigation-menu, NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle, NavigationMenuViewport
+### Community 76 - "midia.ts"
+Cohesion: 0.20
+Nodes (16): RFC-9110, Route, cabecalhosMidia(), erro(), Intervalo, intervaloPedido(), lerMensagemMidia(), LIMITE_MIDIA_BYTES (+8 more)
 
-### Community 77 - "breadcrumb.tsx"
-Cohesion: 0.22
-Nodes (8): @radix-ui/react-slot, Breadcrumb, BreadcrumbEllipsis(), BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator()
+### Community 77 - "varredura.ts"
+Cohesion: 0.24
+Nodes (17): Task 10: Varredura "Buscar follow-ups agora", getVarredura, iniciarVarreduraAdmin, PainelVarredura, criarClienteOpenAi(), contarParados(), ResultadoRedacao, analisados() (+9 more)
 
 ### Community 78 - "4. Fase B — Login e sessão"
 Cohesion: 0.25
 Nodes (8): 4. Fase B — Login e sessão, ✅ Aceite da Fase B, B1. Dependências, B2. `src/server/db.ts` — a segunda conexão, B3. `src/server/auth.ts` (novo), B4. Proteção das rotas, B5. Tela `/login`, B6. Cabeçalho
 
 ### Community 79 - "normalizar.ts"
-Cohesion: 0.46
-Nodes (6): achar(), ehObj(), normalizarVenda(), numero(), Obj, ok()
+Cohesion: 0.44
+Nodes (9): achar(), ehObj(), lerData(), lerValor(), normalizarEnvelopeApp(), normalizarVenda(), numero(), Obj (+1 more)
 
 ### Community 80 - "7. Fase E — `/followups`, a tela principal"
 Cohesion: 0.29
@@ -505,8 +530,8 @@ Cohesion: 0.33
 Nodes (6): 6. Fase D — Push, ✅ Aceite da Fase D, D1. Chaves VAPID, D2. Inscrição (cliente), D3. Recepção (service worker), D4. `POST /api/push/enviar` — quem chama é o n8n
 
 ### Community 83 - "Review Focus"
-Cohesion: 0.40
-Nodes (5): Review Focus, Task 3: Qualificador (porta do WF-02 + horas), Task 4: Ciclo de vida e server da aprovação, Task 7: Fila de aprovação (UI) — MOVIDA, Task 9: Documentação e fechamento
+Cohesion: 0.22
+Nodes (9): Review Focus, Task 1: Migração 0004, cliente de IA, prompts e valor esperado, Task 3: Qualificador (porta do WF-02 + horas), Task 4: Ciclo de vida e server da aprovação, Task 7: Fila de aprovação (UI) — MOVIDA, Task 8: Admin (Ritmo e IA) e ligação das tarefas, Task 9: Documentação e fechamento, chatJson() (+1 more)
 
 ### Community 84 - "3. Fase A — Banco"
 Cohesion: 0.40
@@ -514,47 +539,83 @@ Nodes (5): 3. Fase A — Banco, A1. A segunda role: `painel_rw`, A2. Views novas
 
 ### Community 85 - "Referências de interface (WakeCRM)"
 Cohesion: 0.50
-Nodes (3): Arquivos (`docs/ref/ui/`), Como usar, Referências de interface (WakeCRM)
+Nodes (3): Arquivos (`docs/ref/ui/`), Como usar, Referências de interface (WakeCRM): histórico
 
-### Community 86 - "WakeCRM fase 1 · Atendimento volta · Plano de implementação"
-Cohesion: 0.50
-Nodes (3): Decisões deste plano (construtor), Global Constraints, WakeCRM fase 1 · Atendimento volta · Plano de implementação
+### Community 86 - "parado.ts"
+Cohesion: 0.18
+Nodes (16): Task 14: Configurações — prazos do "parado" e horas sem saldo, CAMPOS, CHAVES, dias, gravarPrazos(), horas, lerPrazos(), OBJETIVOS (+8 more)
 
-### Community 87 - "Histórico da refatoração por oportunidades"
-Cohesion: 0.50
-Nodes (4): Histórico da refatoração por oportunidades, Leitura prática das fases, Mandato atual, Produto que estamos construindo
+### Community 87 - "wakecrm"
+Cohesion: 0.11
+Nodes (17): labels, replicas, restart_policy, update_config, networks, ${REDE}, external, name (+9 more)
+
+### Community 88 - "etapas.ts"
+Cohesion: 0.16
+Nodes (11): progressoDaEtapa(), ULTIMA, Etapa, ETAPAS, ETAPAS_DA_IA, LEGADO, ordemDa(), proximaEtapa() (+3 more)
 
 ### Community 89 - "VendasSemDono.tsx"
-Cohesion: 0.18
-Nodes (23): src_components_ui_alert_dialog_alertdialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter(), AlertDialogHeader(), AlertDialogTitle (+15 more)
-
-### Community 96 - "eslint.config.js"
 Cohesion: 0.17
-Nodes (10): camadasUi, testFiles, eslint-import-resolver-typescript, @eslint/js, eslint-plugin-import-x, eslint-plugin-prettier, eslint-plugin-react-hooks, eslint-plugin-react-refresh (+2 more)
+Nodes (35): AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter(), AlertDialogHeader(), AlertDialogOverlay, AlertDialogTitle (+27 more)
 
-### Community 100 - "vite.config.ts"
-Cohesion: 0.40
-Nodes (4): nitro, @tailwindcss/vite, vite, @vitejs/plugin-react
+### Community 90 - "instalar.test.sh script"
+Cohesion: 0.21
+Nodes (16): adotar_da_stack(), comando_restaurar(), conflitos_stack(), decidir_motor(), definir_credencial(), escolher_conflitos(), exigir_url_evolution(), exigir_valor_seguro() (+8 more)
+
+### Community 91 - "WakeCRM · Pipeline por etapa + sinal "parado", varredura de follow-ups e revisão do admin"
+Cohesion: 0.12
+Nodes (15): 10. Não-objetivos, 11. Anti-objetivos, 12. Restrições, 13. Decisões minhas (revisáveis pelo dono), 14. Fica para o construtor, 1. Intenção, 2. Decidido pelo dono (05/11/2026), 3. Etapas (substituem as atuais) (+7 more)
+
+### Community 92 - "comprovantes.db.test.ts"
+Cohesion: 0.18
+Nodes (12): brasilia(), comprovante(), CONFIG_OK, CONFIG_VAZIA, configurar(), criarLead(), db(), e2eNovo() (+4 more)
+
+### Community 93 - "detectar"
+Cohesion: 0.19
+Nodes (15): detectar(), detectar_servico(), dominio_sem_esquema(), entrypoint_https(), env_servico(), escolher(), imagem_servico(), ler_linha() (+7 more)
+
+### Community 94 - "conversas.ts"
+Cohesion: 0.16
+Nodes (13): Autoria, Conversa, Direcao, getLinhaDoTempo, lerLinhaDoTempo(), LIMITE_MENSAGENS, LinhaConversa, LinhaLinhaDoTempo (+5 more)
+
+### Community 95 - "app-eventos.ts"
+Cohesion: 0.23
+Nodes (13): Task 4: Processador dos eventos do app (etapa, saldo, lembretes), TipoEventoApp, aplicar(), avancarPorVendaVinculada(), criarLembretes(), localizarLead(), Mudanca, Origem (+5 more)
+
+### Community 96 - "WakeCRM · Vendas diretas por Pix lidas do WhatsApp"
+Cohesion: 0.14
+Nodes (13): 10. Decisões minhas (revisáveis pelo dono), 10b. Decisões do construtor após a revisão do design (08/11/2026, revisáveis), 11. Fica para o construtor, 1. Intenção, 2. Decidido pelo dono (07–08/11/2026), 3. Fluxo, 4. Perguntas ao admin ("Vendas para confirmar"), 5. Configurações (admin) (+5 more)
+
+### Community 99 - "varredura.db.test.ts"
+Cohesion: 0.20
+Nodes (12): db(), dono(), BARRA, db(), esperarFim(), followupsDe(), leadParado(), LIBERA (+4 more)
+
+### Community 100 - "@tanstack/react-start"
+Cohesion: 0.18
+Nodes (10): @tailwindcss/vite@^4.2.1, @tanstack/react-start@^1.169.4, nitro@3.0.260603-beta, vite@^8.3.5, @vitejs/plugin-react@^5.2.0, nitro, @tailwindcss/vite, @tanstack/react-start (+2 more)
+
+### Community 101 - "morrer"
+Cohesion: 0.21
+Nodes (13): adaptador_completo(), checar_par_vapid(), confirmar(), derivar_urls(), gerar(), main(), morrer(), perguntar_motor() (+5 more)
 
 ### Community 102 - "leads.ts"
-Cohesion: 0.07
-Nodes (36): Componentes e comportamentos reutilizáveis, Review Focus, Task 2: Shell e navegação, Task 3: Para avaliar (`/aprovar`), Task 4: Conversa com linha do tempo, Task 5: Configurações e operação, Equipe, Task 6: Visão geral, Task 7: Pipeline (+28 more)
+Cohesion: 0.21
+Nodes (12): Componentes e comportamentos reutilizáveis, Coluna, agruparPorEtapa(), ColunaPipeline, ComValor, precoHoraDe(), somar(), getLeadsPainel (+4 more)
 
 ### Community 103 - "plan(2).md"
 Cohesion: 0.08
 Nodes (23): Administrador, Administrador, Atendente, Backend, COMPATIBILIDADE, DEFINIÇÃO DE PRONTO — PRODUTO, Estrutura sugerida, Exemplo (+15 more)
 
 ### Community 104 - "Botão "não atender" — especificação para o front"
-Cohesion: 0.14
-Nodes (13): 0. Por que este botão existe, 1. A regra que este botão não pode quebrar, 2. O que já está pronto — não refazer, 3.1 Server function — em `src/server/leads.ts`, 3.2 Expor o estado na listagem, 3.3 O botão, 3. O que construir, 4. O que marcar de fato faz — e o que não faz (+5 more)
+Cohesion: 0.15
+Nodes (12): 0. Por que este botão existe, 1. A regra que este botão não pode quebrar, 2. O que já está pronto — não refazer, 3.1 Server function — em `src/server/leads.ts`, 3.2 Expor o estado na listagem, 3.3 O botão, 3. O que construir, 4. O que marcar de fato faz — e o que não faz (+4 more)
 
 ### Community 105 - "AGENTS.md · WakeCRM (Wake Club)"
-Cohesion: 0.12
-Nodes (10): Acordos de trabalho, AGENTS.md · WakeCRM (Wake Club), Comandos canônicos, Continuidade, Convenções de implementação, Delegação e revisão, Ferramentas e estilo, Produto e fontes (+2 more)
-
-### Community 106 - "meus-leads.tsx"
 Cohesion: 0.18
-Nodes (14): rotaInicial(), Route, LoginPage(), enviar(), Route, Ficha(), MeusLeadsPage(), Route (+6 more)
+Nodes (11): Acordos de trabalho, AGENTS.md · WakeCRM (Wake Club), Comandos canônicos, Continuidade, Convenções de implementação, Delegação e revisão, Ferramentas e estilo, Git e colaboração (+3 more)
+
+### Community 106 - "exigirAdmin"
+Cohesion: 0.15
+Nodes (25): rotaInicial(), Route, Route, Route, Route, Route, Route, Route (+17 more)
 
 ### Community 107 - "FASE 7 — NOVA TELA DA ATENDENTE: MINHA FILA"
 Cohesion: 0.20
@@ -563,6 +624,10 @@ Nodes (10): Card sugerido, Critério de aceite, Esperando resposta, FASE 7 — N
 ### Community 108 - "O QUE NÃO FAZER"
 Cohesion: 0.20
 Nodes (10): Não adicionar drag-and-drop antes de resolver a fonte de verdade da etapa., Não armazenar chain-of-thought de IA., Não considerar "abriu WhatsApp" como "enviou mensagem"., Não considerar followup cancelado automaticamente como erro., Não criar dashboards cheios de números sem ação correspondente., Não criar nova implementação de conversa para cada tela., Não esconder o motivo de decisões automáticas., Não refatorar banco inteiro antes de validar a nova UX. (+2 more)
+
+### Community 109 - "eventos-app.ts"
+Cohesion: 0.26
+Nodes (10): Task 3: Normalizador dos eventos do app, aulaEmSp(), ehObj(), normalizarEventoApp(), numero(), Obj, pessoa, texto() (+2 more)
 
 ### Community 110 - "FASE 5 — CENTRAL ADMINISTRATIVA"
 Cohesion: 0.22
@@ -605,8 +670,12 @@ Cohesion: 0.29
 Nodes (7): Regra 1, Regra 2, Regra 3, Regra 4, Regra 5, Regra 6, REGRAS DE UX
 
 ### Community 120 - "WakeCRM · Wake Club"
-Cohesion: 0.29
-Nodes (7): Configuração local, Desenvolvimento, Documentação, Estado e próximos passos, Qualidade e build, Requisitos, WakeCRM · Wake Club
+Cohesion: 0.25
+Nodes (8): Configuração local, Desenvolvimento, Documentação, Estado e próximos passos, Imagem Docker, Qualidade e build, Requisitos, WakeCRM · Wake Club
+
+### Community 121 - "Ondas (paralelismo, `.claude/rules/parallel-subagent-driven-development.md`)"
+Cohesion: 0.15
+Nodes (12): Decisões deste plano (construtor, spec §9), Global Constraints, Handoff (preencher na execução, formato `docs/handoff.md.template`), Ondas (paralelismo, `.claude/rules/parallel-subagent-driven-development.md`), Review Focus, Task 10: Documentação e checagem final, Task 1: Migração 0007 (origem do lead e meta de vendas), Task 3: Ingestão grava a origem na primeira mensagem do lead (+4 more)
 
 ### Community 122 - "FASE 9 — TABELA FOLLOWUP_FEEDBACK"
 Cohesion: 0.33
@@ -652,13 +721,49 @@ Nodes (5): Critério de aceite, FASE 2 — CRIAR ENDPOINT UNIFICADO DA OPORTUNID
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: vamos fazer a fase 7, Source Nodes
 
+### Community 133 - "app-eventos.db.test.ts"
+Cohesion: 0.27
+Nodes (12): agendarEm(), appEvento(), aula(), criarLead(), db(), enviar(), eventosLead(), followupsLembrete() (+4 more)
+
+### Community 134 - "aprovacao.db.test.ts"
+Cohesion: 0.24
+Nodes (10): AGORA, avaliacoes(), cenario(), db(), eventos(), EXPIRA, followup(), revisoes() (+2 more)
+
+### Community 135 - "comprovantes.test.ts"
+Cohesion: 0.18
+Nodes (11): centavos(), chaveComparavel(), comparaveis(), ConfigPix, decidir(), Leitura, AGORA, CONFIG (+3 more)
+
+### Community 136 - "instalar.test.sh"
+Cohesion: 0.22
+Nodes (5): api_simulada(), api_tempo(), assert_eq(), portainer_api(), rodar_detectar()
+
 ### Community 137 - "PERFORMANCE"
 Cohesion: 0.50
 Nodes (4): OpportunityWorkspace, PERFORMANCE, Timeline, Índices
 
+### Community 138 - "Design e acessibilidade"
+Cohesion: 0.18
+Nodes (10): Componentes, Design e acessibilidade, Direção, Interação, Layout e revisão, Manutenção, Modo e densidade, Padrão visual: Nova Digital (+2 more)
+
+### Community 139 - "Review Focus"
+Cohesion: 0.18
+Nodes (10): Global Constraints, Instalador de produção do WakeCRM · plano de implementação, Review Focus, Task 1: imagem leva `db/` e `scripts/`, Task 2: `scripts/admin-crm.mjs` (listar e definir admin), Task 3: `deploy/lib.sh` (funções puras) e `deploy/lib.test.sh`, Task 4: modelo da stack `deploy/wakecrm-stack.yml`, Task 5: `deploy/instalar.sh` · detectar, perguntar, confirmar (+2 more)
+
 ### Community 140 - "ativarPush"
-Cohesion: 0.27
-Nodes (9): apelidoDoAparelho(), ativarPush(), base64UrlParaUint8Array(), InstalarPage(), ativarNotificacoes(), testarNotificacao(), rotuloPermissao(), getChavePublicaPush (+1 more)
+Cohesion: 0.39
+Nodes (7): apelidoDoAparelho(), ativarPush(), base64UrlParaUint8Array(), ativarNotificacoes(), getChavePublicaPush, inscricaoSchema, salvarInscricao
+
+### Community 141 - "Review Focus"
+Cohesion: 0.18
+Nodes (10): Global Constraints, Ondas, Review Focus, Task 1: Migração 0009, Task 2: IA lê anexos (imagem e PDF), Task 4: Venda do app parecida com venda direta, Task 5: Admin — Configurações e "Vendas para confirmar", Task 6: Faturado por origem (App / Direta) (+2 more)
+
+### Community 143 - "WakeCRM · Visão geral comercial"
+Cohesion: 0.18
+Nodes (10): 1. Intenção, 2. O que o dono disse (decidido), 3. Evidência sobre origem (verificada em produção, 05/11/2026), 4. Objetivos, 5. Não-objetivos, 6. Anti-objetivos, 7. Restrições, 8. Decisões minhas (revisáveis pelo dono) (+2 more)
+
+### Community 144 - "admin-crm.mjs"
+Cohesion: 0.31
+Nodes (9): bcryptjs@^3.0.3, pg@^8.16.3, bcryptjs, pg, carregarEnv(), definirAdmin(), listarAdmins(), main() (+1 more)
 
 ### Community 145 - "Q: Continuar a refatoracao pela Fase 2 e unificar o carregamento do OpportunityWorkspace"
 Cohesion: 0.40
@@ -668,10 +773,78 @@ Nodes (4): Answer, Outcome, Q: Continuar a refatoracao pela Fase 2 e unificar o 
 Cohesion: 0.40
 Nodes (4): Answer, Outcome, Q: O que precisa ser feito no n8n para a Fase 3?, Source Nodes
 
+### Community 147 - "auth.ts"
+Cohesion: 0.33
+Nodes (10): enviar(), cookieSeguro(), entrar, estaBloqueado(), getSessao, hashToken(), Papel, registrarFalha() (+2 more)
+
+### Community 148 - "ingestao.db.test.ts"
+Cohesion: 0.29
+Nodes (10): criarFollowup(), criarToque(), db(), eventosFollowupSent(), eventosOptOut(), followup(), lead(), msg() (+2 more)
+
+### Community 149 - "valorEsperado"
+Cohesion: 0.29
+Nodes (7): Task 2: Etapas puras, transições e valor esperado, valorDe(), CHANCES, FORA_DO_PIPELINE, LeadValor, valorCheio(), valorEsperado()
+
+### Community 150 - "WakeCRM · instalador de produção num comando"
+Cohesion: 0.20
+Nodes (9): 1. Intenção, 2. O servidor (o que o dono informou), 3. Objetivos, 4. Não-objetivos, 5. Anti-objetivos (falhou mesmo que "funcione"), 6. Decisões de construção (chamadas minhas, revisáveis), 7. Restrições do projeto que valem aqui, 8. Fica para o construtor (+1 more)
+
+### Community 151 - "funil.tsx"
+Cohesion: 0.31
+Nodes (7): alturas(), caminho(), Funil(), TONS, EtapaFunil, etapasDoFunil(), pct()
+
+### Community 152 - "Waves"
+Cohesion: 0.22
+Nodes (8): Global Constraints, Review Focus, Rulings do coordenador (05/11/2026), Task 12: Tela "Revisão das decisões" (admin), Task 1: Migração 0008 e views do painel, WakeCRM · Pipeline por etapa, sinal "parado", varredura e revisão do admin — Implementation Plan, Waves, DecisaoParaRevisar
+
+### Community 153 - "aviso"
+Cohesion: 0.32
+Nodes (8): aviso_api_portainer(), base_portainer(), id_stack(), json_texto(), jwt_portainer(), publicar(), publicar_portainer(), aviso()
+
+### Community 154 - "WakeCRM · interface · temas, densidade e telas de referência"
+Cohesion: 0.25
+Nodes (7): 1. Objetivo, 2. Tokens e temas **[construtor]**, 3. Shell e navegação **[construtor, a partir das referências]**, 4. Telas (todas seguem a imagem indicada em `docs/ref/README.md`), 5. Fora de escopo, 6. Testes, WakeCRM · interface · temas, densidade e telas de referência
+
+### Community 155 - "5. Mensagens e atendimento"
+Cohesion: 0.29
+Nodes (7): 5.1 Entrada (porta do WF-01), 5.2 Autoria, 5.3 Saída, 5.4 Quem vê o quê, 5.5 Saúde do número (porta do WF-07), 5.6 Transcrição (porta do WF-11), 5. Mensagens e atendimento
+
+### Community 156 - "parado.db.test.ts"
+Cohesion: 0.57
+Nodes (6): Campos, criarLead(), db(), eventos(), followups(), parado()
+
+### Community 157 - "Ritmo de envio: cota espalhada, mais quente primeiro e prazo entre follow-ups"
+Cohesion: 0.33
+Nodes (5): Decisões do construtor (revisáveis), Decisões do dono, Produção, Ritmo de envio: cota espalhada, mais quente primeiro e prazo entre follow-ups, Verificação
+
+### Community 158 - "Ondas"
+Cohesion: 0.33
+Nodes (6): Ondas, Task 10: Varredura, celular e documentos, Task 1: Repo do design system, tema e checagem de contraste, Task 2: Números e controles, Task 4: Moldura, kanban e tarefas, Task 6: Tema Nova Digital na WakeCRM
+
+### Community 159 - "7. IA e follow-up"
+Cohesion: 0.33
+Nodes (6): 7.1 Qualificador (porta do WF-02), 7.2 Porteiro e redator (porta do WF-03), 7.3 Modos de ritmo, 7.4 Fila de aprovação (tela), 7.5 Aprendizado com o motivo, 7. IA e follow-up
+
+### Community 160 - "9. Kanban e painéis"
+Cohesion: 0.33
+Nodes (6): 9.1 Valor de um lead (modelo do artefato de pipeline), 9.2 Kanban do admin, 9.3 Painel do vendedor (celular), 9.4 Super admin / setup, 9.5 Push, 9. Kanban e painéis
+
+### Community 161 - "destaque.ts"
+Cohesion: 0.47
+Nodes (3): Card, leadEmDestaque(), VISIVEIS
+
+### Community 162 - "fila-envio.tsx"
+Cohesion: 0.60
+Nodes (5): FilaEnvioPage(), Kpi(), previsao(), getFilaEnvio, removerDaFilaEnvio
+
+### Community 163 - "4. Arquitetura"
+Cohesion: 0.40
+Nodes (5): 4.1 Fila de entrada (webhooks), 4.2 Tarefas agendadas, 4.3 Evolution Go, 4.4 Banco e permissões, 4. Arquitetura
+
 ## Knowledge Gaps
-- **691 isolated node(s):** `$schema`, `style`, `rsc`, `tsx`, `css` (+686 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 822 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2 isolated node(s):** `CONT`, `RFC-9110`
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 980 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Work-memory lessons
 
@@ -686,17 +859,17 @@ Nodes (4): Answer, Outcome, Q: O que precisa ser feito no n8n para a Fase 3?, So
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `cn` to `pagination.tsx`, `lucide-react`, `__root.tsx`, `getPool`, `admin.tsx`, `react`, `reports.tsx`, `carousel.tsx`, `wf02.tsx`, `command.tsx`, `class-variance-authority`, `sidebar.tsx`, `form.tsx`, `@tanstack/react-router`, `pipeline.tsx`, `aprovacao.ts`, `Conversa.tsx`, `FolhaMotivos.tsx`, `ListaConversas.tsx`, `sheet.tsx`, `visao-geral.tsx`, `MenuUsuario.tsx`, `navigation-menu.tsx`, `breadcrumb.tsx`, `VendasSemDono.tsx`, `leads.ts`?**
-  _High betweenness centrality (0.167) - this node is a cross-community bridge._
-- **Why does `OpportunityWorkspace()` connect `wf02.tsx` to `FASE 2 — CRIAR ENDPOINT UNIFICADO DA OPORTUNIDADE`, `leads.ts`, `getPool`, `admin.tsx`, `cn`, `Composer.tsx`, `Avaliar remoção da navegação principal`, `WakeCRM · motor próprio, sem n8n`, `Histórico da refatoração por oportunidades`?**
-  _High betweenness centrality (0.100) - this node is a cross-community bridge._
-- **Why does `FASE 2 — CRIAR ENDPOINT UNIFICADO DA OPORTUNIDADE` connect `FASE 2 — CRIAR ENDPOINT UNIFICADO DA OPORTUNIDADE` to `plan(2).md`?**
-  _High betweenness centrality (0.073) - this node is a cross-community bridge._
-- **Are the 7 inferred relationships involving `getPoolMotor()` (e.g. with `Base existente — não recriar` and `Motor`) actually correct?**
-  _`getPoolMotor()` has 7 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `$schema`, `style`, `rsc` to the rest of the system?**
-  _691 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `comTransacao` be split into smaller, more focused modules?**
-  _Cohesion score 0.1036077705827937 - nodes in this community are weakly interconnected._
+- **Why does `cn()` connect `cn` to `lucide-react`, `__root.tsx`, `ParaConfirmar.tsx`, `reports.tsx`, `Composer.tsx`, `carousel.tsx`, `formato.ts`, `admin-ia.ts`, `class-variance-authority`, `sidebar.tsx`, `form.tsx`, `admin.tsx`, `pipeline.tsx`, `minha-fila.tsx`, `dinheiro.ts`, `Conversa.tsx`, `FolhaMotivos.tsx`, `ListaConversas.tsx`, `sheet.tsx`, `Skeleton`, `KpisComerciais.tsx`, `VendasSemDono.tsx`?**
+  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+- **Are the 8 inferred relationships involving `getPoolMotor()` (e.g. with `Base existente — não recriar` and `Motor`) actually correct?**
+  _`getPoolMotor()` has 8 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `CONT`, `RFC-9110` to the rest of the system?**
+  _2 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `evolution/normalizar.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.0726775956284153 - nodes in this community are weakly interconnected._
+- **Why does `getPoolMotor()` connect `getPoolMotor` to `notificacoes.db.test.ts`, `lucide-react`, `app-eventos.db.test.ts`, `aprovacao.db.test.ts`, `ParaConfirmar.tsx`, `Composer.tsx`, `iniciar.ts`, `ingestao.db.test.ts`, `envio-followups.ts`, `admin-ia.ts`, `parado.db.test.ts`, `Review Focus`, `comercial.ts`, `fila-envio.tsx`, `criarVendedor`, `admin.tsx`, `registrarMensagem`, `pipeline.tsx`, `comTransacao`, `receber.ts`, `distribuicao.db.test.ts`, `dinheiro.ts`, `motor/redator.ts`, `aprovacao.ts`, `motor/qualificador.ts`, `vendas-pix.ts`, `comprovantes.ts`, `redator.db.test.ts`, `qualificador.db.test.ts`, `midia.ts`, `varredura.ts`, `parado.ts`, `VendasSemDono.tsx`, `comprovantes.db.test.ts`, `conversas.ts`, `varredura.db.test.ts`, `leads.ts`, `exigirAdmin`, `Ondas (paralelismo, `.claude/rules/parallel-subagent-driven-development.md`)`?**
+  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `comTransacao()` (e.g. with `Módulos server-only` and `Task 2: Migrações, role do motor e banco de teste`) actually correct?**
+  _`comTransacao()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `routeTree.gen.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.055272108843537414 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05641025641025641 - nodes in this community are weakly interconnected._

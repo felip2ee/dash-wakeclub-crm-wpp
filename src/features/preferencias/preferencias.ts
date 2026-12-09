@@ -1,23 +1,20 @@
-// Preferências de aparência (tema, modo, densidade) deste navegador. Ficam no
-// localStorage e vão para o <html> como data-tema, data-densidade e a classe
-// `dark`, que src/styles.css lê. SCRIPT_INLINE faz o mesmo antes da hidratação
-// para a página não piscar no tema errado.
+// Preferências de aparência (modo, densidade) deste navegador. Ficam no
+// localStorage e vão para o <html> como data-densidade e a classe `dark`, que
+// src/styles.css lê. SCRIPT_INLINE faz o mesmo antes da hidratação para a página
+// não piscar no modo errado. Um `tema` gravado por versões antigas é ignorado.
 
 export type Preferencias = {
-  tema: "verde" | "rosa";
   modo: "sistema" | "claro" | "escuro";
   densidade: "grande" | "medio" | "pequeno";
 };
 
 export const PREFERENCIAS_PADRAO: Preferencias = {
-  tema: "verde",
-  modo: "sistema",
+  modo: "claro",
   densidade: "medio",
 };
 
 const CHAVE = "wakecrm.preferencias";
 const OPCOES = {
-  tema: ["verde", "rosa"],
   modo: ["sistema", "claro", "escuro"],
   densidade: ["grande", "medio", "pequeno"],
 } as const;
@@ -38,7 +35,6 @@ export function lerPreferencias(storage?: Pick<Storage, "getItem">): Preferencia
     // dado corrompido ou storage bloqueado: vale o padrão
   }
   return {
-    tema: escolher(bruto, "tema"),
     modo: escolher(bruto, "modo"),
     densidade: escolher(bruto, "densidade"),
   };
@@ -58,7 +54,6 @@ export function aplicarNoDocumento(
   matchMedia: (q: string) => Pick<MediaQueryList, "matches"> = (q) => window.matchMedia(q),
 ): void {
   const html = doc.documentElement;
-  html.dataset.tema = p.tema;
   html.dataset.densidade = p.densidade;
   const escuro =
     p.modo === "escuro" ||
@@ -68,4 +63,4 @@ export function aplicarNoDocumento(
 
 // Versão mínima de lerPreferencias + aplicarNoDocumento em JS puro, rodada no
 // <head> antes do CSS pintar. Os testes executam esta string para não divergir.
-export const SCRIPT_INLINE = `(function(){var p={};try{p=JSON.parse(localStorage.getItem(${JSON.stringify(CHAVE)}))||{}}catch(e){}try{var h=document.documentElement;h.dataset.tema=p.tema==="rosa"?"rosa":"verde";h.dataset.densidade=p.densidade==="grande"||p.densidade==="pequeno"?p.densidade:"medio";var m=p.modo==="claro"||p.modo==="escuro"?p.modo:"sistema";h.classList.toggle("dark",m==="escuro"||(m==="sistema"&&matchMedia("(prefers-color-scheme: dark)").matches))}catch(e){}})()`;
+export const SCRIPT_INLINE = `(function(){var p={};try{p=JSON.parse(localStorage.getItem(${JSON.stringify(CHAVE)}))||{}}catch(e){}try{var h=document.documentElement;h.dataset.densidade=p.densidade==="grande"||p.densidade==="pequeno"?p.densidade:"medio";var m=p.modo==="sistema"||p.modo==="escuro"?p.modo:"claro";h.classList.toggle("dark",m==="escuro"||(m==="sistema"&&matchMedia("(prefers-color-scheme: dark)").matches))}catch(e){}})()`;

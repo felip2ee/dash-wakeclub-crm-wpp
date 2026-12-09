@@ -40,7 +40,7 @@ export function FiltroPeriodo({
     else if (a === "mes") onChange(mesCorrente());
   };
   return (
-    <fieldset className="inline-flex min-h-11 flex-wrap items-center gap-2 rounded-xl border border-border bg-card px-4 py-1 text-sm">
+    <fieldset className="inline-flex min-h-11 flex-wrap items-center gap-2 rounded-full bg-card px-4 py-1 text-sm shadow-cartao">
       <legend className="sr-only">Período</legend>
       <CalendarDays aria-hidden className="h-4 w-4" />
       <span aria-hidden className="font-semibold">

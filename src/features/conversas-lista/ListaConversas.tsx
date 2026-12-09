@@ -75,7 +75,7 @@ export function ListaConversas({
               aria-pressed={filtro === c.valor}
               onClick={() => setFiltro(c.valor)}
               className={cn(
-                "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 filtro === c.valor
                   ? "border-transparent bg-gradiente-primario text-white"
                   : "border-border bg-card hover:bg-accent",

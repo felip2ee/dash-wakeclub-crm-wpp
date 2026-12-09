@@ -11,7 +11,7 @@ import {
 } from "./preferencias";
 
 // Controle segmentado (role="radiogroup", setas do teclado pelo Radix) que grava
-// e aplica um campo das preferências na hora. Base dos três seletores.
+// e aplica um campo das preferências na hora. Base dos seletores de modo e densidade.
 export function SeletorPreferencia<K extends keyof Preferencias>({
   campo,
   rotulo,
@@ -45,25 +45,11 @@ export function SeletorPreferencia<K extends keyof Preferencias>({
         <RadioGroupPrimitive.Item
           key={o.valor}
           value={o.valor}
-          className="min-h-11 min-w-11 cursor-pointer rounded-full px-4 text-sm font-medium text-muted-foreground transition-colors data-[state=unchecked]:hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:bg-gradiente-primario data-[state=checked]:text-white motion-reduce:transition-none"
+          className="min-h-11 min-w-11 cursor-pointer rounded-full px-4 text-sm font-medium text-muted-foreground transition-colors data-[state=unchecked]:hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card data-[state=checked]:bg-gradiente-primario data-[state=checked]:text-white motion-reduce:transition-none"
         >
           {o.texto}
         </RadioGroupPrimitive.Item>
       ))}
     </RadioGroupPrimitive.Root>
-  );
-}
-
-export function SeletorTema({ className }: { className?: string }) {
-  return (
-    <SeletorPreferencia
-      campo="tema"
-      rotulo="Tema"
-      className={className}
-      opcoes={[
-        { valor: "verde", texto: "Verde" },
-        { valor: "rosa", texto: "Rosa" },
-      ]}
-    />
   );
 }

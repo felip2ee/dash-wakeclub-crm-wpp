@@ -257,7 +257,7 @@ function ReportsPage() {
             <Info className="mt-0.5 h-3 w-3 shrink-0" />
             <span>
               "Sem classificação" são leads que a IA nunca olhou.{" "}
-              <Link to="/wf02" className="text-primary hover:underline">
+              <Link to="/wf02" className="text-primary underline underline-offset-4">
                 A aba do WF-02
               </Link>{" "}
               mostra por quê.

@@ -2,63 +2,18 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@import "./nova.css";
+
+/* Tokens, raios, fonte, `dark` e base vêm do tema Nova Digital (src/nova.css, instalado
+   do registro com `shadcn add`; não editar à mão). Aqui ficam só os tokens da WakeCRM. */
 @custom-variant transparencia-reduzida (@media (prefers-reduced-transparency: reduce));
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
-  --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
-  --color-info: var(--info);
-  --color-info-foreground: var(--info-foreground);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-quente: var(--quente);
-  --color-morno: var(--morno);
-  --color-frio: var(--frio);
   --color-sucesso-whatsapp: var(--sucesso-whatsapp);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-display: "Satoshi", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.75rem;
   /* Escala de espaçamento da densidade (multiplicador); ver html[data-densidade]. */
   --espaco: 1;
   /* Cabeçalho do AppShell: 3.5rem mais a barra de status do iPhone (viewport-fit=cover). */
@@ -66,48 +21,6 @@
   /* Espaço da barra inferior flutuante do celular: 4rem de barra, 0.5rem de folga acima
      e a distância da borda (área segura do iPhone, no mínimo 0.5rem). */
   --barra-inferior: calc(4.5rem + max(0.5rem, env(safe-area-inset-bottom)));
-
-  /* Warm off-white canvas, near-black ink, emerald WABA accent */
-  --background: oklch(0.985 0.005 95);
-  --foreground: oklch(0.18 0.02 250);
-
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.02 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.02 250);
-
-  /* 0.52: 4.7:1 como texto sobre o fundo e 4.8:1 com branco por cima (0.55 dava 4.2:1). */
-  --primary: oklch(0.52 0.16 158);
-  --primary-foreground: oklch(0.99 0 0);
-
-  --secondary: oklch(0.96 0.008 250);
-  --secondary-foreground: oklch(0.22 0.02 250);
-
-  --muted: oklch(0.955 0.006 250);
-  --muted-foreground: oklch(0.5 0.02 250);
-
-  --accent: oklch(0.94 0.05 155);
-  --accent-foreground: oklch(0.25 0.08 158);
-
-  --destructive: oklch(0.62 0.22 27);
-  --destructive-foreground: oklch(0.99 0 0);
-
-  --success: oklch(0.62 0.17 155);
-  --success-foreground: oklch(0.99 0 0);
-  --warning: oklch(0.78 0.15 78);
-  --warning-foreground: oklch(0.2 0.05 60);
-  --info: oklch(0.62 0.14 240);
-  --info-foreground: oklch(0.99 0 0);
-
-  --border: oklch(0.9 0.01 250);
-  --input: oklch(0.9 0.01 250);
-  --ring: oklch(0.52 0.16 158);
-
-  --chart-1: oklch(0.55 0.16 158);
-  --chart-2: oklch(0.62 0.14 240);
-  --chart-3: oklch(0.72 0.15 78);
-  --chart-4: oklch(0.62 0.2 20);
-  --chart-5: oklch(0.55 0.18 300);
 
   /* Séries dos gráficos (relatórios). Ordem fixa, nunca ciclada.
      Passos escolhidos e VALIDADOS contra a superfície clara: banda de
@@ -117,119 +30,49 @@
   --serie-equipe: oklch(0.55 0.16 158);
   --serie-ia: oklch(0.55 0.18 300);
 
-  /* Barra lateral grafite nos dois temas e modos (referência 02); só a primária muda. */
-  --sidebar: oklch(0.18 0.01 260);
-  --sidebar-foreground: oklch(0.92 0.005 260);
-  --sidebar-primary: oklch(0.65 0.18 158);
-  --sidebar-primary-foreground: oklch(0.12 0.02 160);
-  --sidebar-accent: oklch(0.24 0.01 260);
-  --sidebar-accent-foreground: oklch(0.98 0.005 260);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.65 0.18 158);
-
-  /* Degradê dos KPIs, botão Enviar, item ativo e chip "Quente" (escuro → claro).
-     O suave é o fundo das caixas "Sugestão da IA". */
-  --gradiente-primario: linear-gradient(135deg, oklch(0.45 0.15 158), oklch(0.54 0.16 152));
+  /* Degradê dos KPIs, botão Enviar, item ativo e chip "Quente": tinta Nova (#1A120F)
+     até um passo acima; branco por cima dá 18,5:1 e 15,7:1 nas pontas.
+     O suave (acento a 12%) é o fundo das caixas "Sugestão da IA". */
+  --gradiente-primario: linear-gradient(135deg, #1a120f, #2b211d);
   --gradiente-primario-suave: linear-gradient(
     135deg,
-    oklch(0.45 0.15 158 / 12%),
-    oklch(0.54 0.16 152 / 12%)
+    rgb(109 182 244 / 12%),
+    rgb(109 182 244 / 12%)
   );
 
-  /* Temperatura do lead: semântica, igual nos dois temas. Fundos sólidos dos
-     chips; contraste medido em 12px: quente/branco 6.0:1, morno/texto escuro
-     8.9:1, frio/branco 4.9:1. */
-  --quente: oklch(0.52 0.2 40);
-  --morno: oklch(0.78 0.15 78);
-  --frio: oklch(0.54 0.14 240);
   --sucesso-whatsapp: oklch(0.6 0.17 150);
 }
 
 .dark {
-  /* Superfícies pretas/grafite das referências (docs/ref/ui). */
-  --background: oklch(0.13 0.01 260);
-  --foreground: oklch(0.96 0.005 250);
-  --card: oklch(0.18 0.01 260);
-  --card-foreground: oklch(0.96 0.005 250);
-  --popover: oklch(0.18 0.01 260);
-  --popover-foreground: oklch(0.96 0.005 250);
-  --primary: oklch(0.7 0.17 158);
-  --primary-foreground: oklch(0.15 0.03 160);
-  --secondary: oklch(0.26 0.02 250);
-  --secondary-foreground: oklch(0.96 0.005 250);
-  --muted: oklch(0.26 0.02 250);
-  --muted-foreground: oklch(0.7 0.02 250);
-  --accent: oklch(0.3 0.05 158);
-  --accent-foreground: oklch(0.96 0.005 250);
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.7 0.17 158);
-
   /* Passos escolhidos para o fundo escuro, não derivados dos claros: a banda
      de luminosidade aceitável no dark é mais estreita (L 0.48–0.67), e clarear
-     o valor do modo claro cai fora dela. Validados contra a superfície #19212b. */
+     o valor do modo claro cai fora dela. Revalidados contra o card #251C18. */
   --serie-lead: oklch(0.65 0.14 240);
   --serie-equipe: oklch(0.65 0.16 158);
   --serie-ia: oklch(0.63 0.18 300);
 
+  /* No escuro a tinta é o próprio fundo e o marrom some no card: o degradê vai para o
+     azul (família do acento). Pontas: branco 4,85/4,57:1; card #251C18 3,44/3,65:1;
+     muted/secondary/accent #30261F 3,04/3,23:1. Marca seleção, então precisa dos 3:1. */
+  --gradiente-primario: linear-gradient(135deg, #3274b8, #3a78bc);
+
   --sucesso-whatsapp: oklch(0.77 0.2 149);
 }
 
-/* Tema rosa (opcional, escolhido em Configurações): só troca cor, nunca layout.
-   O seletor com atributo vence `.dark` na especificidade, então o bloco de
-   baixo devolve os valores próprios do escuro. */
-:root[data-tema="rosa"] {
-  /* 0.56: 5.0:1 como texto sobre o fundo claro e 5.1:1 com branco por cima (0.62 dava 3.9/4.0). */
-  --primary: oklch(0.56 0.22 15);
-  --primary-foreground: oklch(0.99 0 0);
-  --accent: oklch(0.95 0.04 15);
-  --accent-foreground: oklch(0.35 0.12 15);
-  --ring: oklch(0.56 0.22 15);
-  --chart-1: oklch(0.62 0.25 15);
-
-  --sidebar-primary: oklch(0.56 0.22 15);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-ring: oklch(0.62 0.25 15);
-
-  --gradiente-primario: linear-gradient(135deg, oklch(0.58 0.25 15), oklch(0.585 0.2 35));
-  --gradiente-primario-suave: linear-gradient(
-    135deg,
-    oklch(0.58 0.25 15 / 12%),
-    oklch(0.585 0.2 35 / 12%)
-  );
-}
-
-:root[data-tema="rosa"].dark {
-  /* No escuro 0.56 cai a 3.6:1 sobre o card; volta a 0.62 (4.6:1) e, como o verde
-     escuro, põe texto escuro sobre a primária (4.8:1; branco dava 4.0:1). */
-  --primary: oklch(0.62 0.25 15);
-  --primary-foreground: oklch(0.15 0.03 15);
-  --ring: oklch(0.62 0.25 15);
-  --accent: oklch(0.3 0.08 15);
-  --accent-foreground: oklch(0.96 0.005 250);
-}
-
 /* Densidade da interface (Grande / Médio / Pequeno), vale para o CRM inteiro.
-   Médio é o padrão de :root. */
+   Médio é o padrão de :root (raio 1.25rem do Nova); os outros escalam ~1.2x e 0.8x. */
 html[data-densidade="grande"] {
   font-size: 17px;
-  --radius: 0.9rem;
+  --radius: 1.5rem;
   --espaco: 1.15;
 }
 html[data-densidade="pequeno"] {
   font-size: 14.5px;
-  --radius: 0.6rem;
+  --radius: 1rem;
   --espaco: 0.85;
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
   h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
 }
 

@@ -27,6 +27,7 @@ export const Route = createFileRoute("/inicio")({
 
 // "Meu painel" do atendente (referência 05).
 function InicioPage() {
+  const { sessao } = Route.useRouteContext();
   const {
     data: leads,
     isPending,
@@ -49,9 +50,13 @@ function InicioPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 px-4 py-6">
-      <header>
-        <h1 className="font-display text-3xl font-bold">Meu painel</h1>
-        <p className="text-muted-foreground">Visão geral de performance e comissões</p>
+      {/* Cabeçalho com saudação (referências de celular do Nova). */}
+      <header className="flex items-center gap-3">
+        <AvatarIniciais nome={sessao.nome} />
+        <div className="min-w-0">
+          <p className="truncate text-sm text-muted-foreground">Olá, {sessao.nome.split(" ")[0]}</p>
+          <h1 className="font-display text-3xl font-bold">Meu painel</h1>
+        </div>
       </header>
 
       {painel.isError ? (
@@ -60,7 +65,7 @@ function InicioPage() {
           <button
             type="button"
             onClick={() => void painel.refetch()}
-            className="min-h-11 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="min-h-11 font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Tentar novamente
           </button>
@@ -111,7 +116,7 @@ function InicioPage() {
             <button
               type="button"
               onClick={() => void refetch()}
-              className="min-h-11 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="min-h-11 font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Tentar novamente
             </button>
@@ -171,7 +176,11 @@ function AcaoRapida({
     >
       {icone}
       <span className="min-w-0 flex-1">{children}</span>
-      <ChevronRight aria-hidden className="h-5 w-5 shrink-0 text-muted-foreground" />
+      {/* No celular a seta tira o espaço do título; o cartão inteiro já é o link. */}
+      <ChevronRight
+        aria-hidden
+        className="hidden h-5 w-5 shrink-0 text-muted-foreground sm:block"
+      />
     </Link>
   );
 }

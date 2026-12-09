@@ -3,16 +3,21 @@
  * diária, leads novos por coorte (primeira mensagem do lead no período), conversão da
  * coorte em venda paga em qualquer data, origem do lead e tempo de primeira resposta.
  *
+ * Também o funil da coorte e a série diária de vendas contra a meta (Visão geral).
+ *
  * Dias e limites são de São Paulo, no SQL, como em `dinheiro.ts`. Coorte filtra por
  * `leads.atendente_id`; vendas por `vendas.vendedor_id`. `agora` existe para o teste.
  */
 import { diaSP, mesCorrente } from "@/features/dinheiro/periodo";
+import { ETAPAS } from "@/lib/etapas";
 import type { ClienteDb } from "./db";
 import type { Periodo } from "./dinheiro";
 
 const SP = "'America/Sao_Paulo'";
 const CANAIS = ["anuncio", "link", "busca", "outro", "direto"] as const;
 const DIA = 86_400_000;
+const META_DIA = `select valor #>> '{}' as meta from wakeclub.configuracoes where chave = 'meta_vendas_dia'`;
+const metaDia = (rows: { meta?: unknown }[]) => Number(rows[0]?.meta ?? 2);
 
 export type Comparado = { atual: number; anterior: number };
 export type OrigemLinha = {
@@ -205,9 +210,7 @@ export async function lerComercial(
          from r`,
       params,
     ),
-    db.query(
-      `select valor #>> '{}' as meta from wakeclub.configuracoes where chave = 'meta_vendas_dia'`,
-    ),
+    db.query(META_DIA),
   ]);
 
   const v = vendas.rows[0];
@@ -255,7 +258,7 @@ export async function lerComercial(
     periodo: { ...periodo, dias: diasDoPeriodo(periodo), anterior },
     meta: resumoMeta({
       periodo,
-      metaDia: Number(meta.rows[0]?.meta ?? 2),
+      metaDia: metaDia(meta.rows),
       vendas: quantidade.atual,
       agora,
     }),
@@ -279,4 +282,68 @@ export async function lerComercial(
       semResposta: a.sem_resposta,
     },
   };
+}
+
+export type EtapaFunil = { rotulo: string; quantidade: number };
+
+/**
+ * Funil da coorte de `lerComercial` (mesmo `NOVOS`). "Chegou até" lê a etapa atual (o banco
+ * não guarda histórico de etapa) ou a compra: quem comprou passou por todas as etapas.
+ * Encerrado sem compra conta só em Novos; Compraram = `coorte.compraram`.
+ */
+export async function lerFunilCoorte(
+  db: ClienteDb,
+  periodo: Periodo,
+  vendedorId: string | null,
+): Promise<EtapaFunil[]> {
+  const anterior = periodoAnterior(periodo);
+  const { rows } = await db.query(
+    `with ${LIM}, ${PRIMEIRA}, ${NOVOS}, c as (
+       select case when l.etiqueta <> 'Encerrado' then array_position($6::text[], l.etiqueta) end
+                as ordem,
+              exists (select from wakeclub.vendas v where v.lead_id = n.id and v.status = 'paga')
+                as comprou
+         from novos n join wakeclub.leads l on l.id = n.id where n.atual)
+     select count(*)::int as "Novos",
+            count(*) filter (where comprou or ordem >= array_position($6::text[], 'Em atendimento'))::int
+              as "Em atendimento",
+            count(*) filter (where comprou or ordem >= array_position($6::text[], 'Link enviado'))::int
+              as "Link enviado",
+            count(*) filter (where comprou)::int as "Compraram"
+       from c`,
+    [periodo.de, periodo.ate, vendedorId, anterior.de, anterior.ate, ETAPAS],
+  );
+  return Object.entries(rows[0]).map(([rotulo, n]) => ({ rotulo, quantidade: Number(n) }));
+}
+
+/** `dia` YYYY-MM-DD SP; `vendas` e `meta` (`meta_vendas_dia`) contam vendas pagas; R$ no faturamento. */
+export type PontoDia = { dia: string; vendas: number; faturamento: number; meta: number };
+
+/** Um ponto por dia SP do período: vendas pagas do dia e a meta por dia da configuração. */
+export async function lerSerieDiaria(
+  db: ClienteDb,
+  periodo: Periodo,
+  vendedorId: string | null,
+): Promise<PontoDia[]> {
+  const [serie, meta] = await Promise.all([
+    db.query(
+      `select to_char(d, 'YYYY-MM-DD') as dia, count(v.id)::int as vendas,
+              coalesce(sum(v.valor), 0) as faturamento
+         from generate_series($1::date::timestamp, $2::date::timestamp, interval '1 day') d
+         left join wakeclub.vendas v
+           on v.status = 'paga'
+          and v.comprada_em >= d::timestamp at time zone ${SP}
+          and v.comprada_em < (d + interval '1 day')::timestamp at time zone ${SP}
+          and ($3::uuid is null or v.vendedor_id = $3::uuid)
+        group by d order by d`,
+      [periodo.de, periodo.ate, vendedorId],
+    ),
+    db.query(META_DIA),
+  ]);
+  return serie.rows.map((r) => ({
+    dia: r.dia as string,
+    vendas: Number(r.vendas),
+    faturamento: Number(r.faturamento),
+    meta: metaDia(meta.rows),
+  }));
 }

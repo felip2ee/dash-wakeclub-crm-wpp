@@ -42,9 +42,15 @@ describe("lerPreferencias", () => {
   });
   test("valor desconhecido cai no padrão só naquele campo", () => {
     const s = storage({
-      "wakecrm.preferencias": JSON.stringify({ tema: "rosa", modo: "azul", densidade: "grande" }),
+      "wakecrm.preferencias": JSON.stringify({ modo: "azul", densidade: "grande" }),
     });
-    expect(lerPreferencias(s)).toEqual({ tema: "rosa", modo: "sistema", densidade: "grande" });
+    expect(lerPreferencias(s)).toEqual({ modo: "claro", densidade: "grande" });
+  });
+  test("tema antigo gravado é ignorado sem perder o resto", () => {
+    const s = storage({
+      "wakecrm.preferencias": JSON.stringify({ tema: "rosa", modo: "escuro", densidade: "grande" }),
+    });
+    expect(lerPreferencias(s)).toEqual({ modo: "escuro", densidade: "grande" });
   });
   test("storage que lança devolve o padrão", () => {
     const quebrado = {
@@ -56,17 +62,17 @@ describe("lerPreferencias", () => {
   });
   test("lê o que gravarPreferencias gravou", () => {
     const s = storage();
-    const p: Preferencias = { tema: "rosa", modo: "escuro", densidade: "pequeno" };
+    const p: Preferencias = { modo: "escuro", densidade: "pequeno" };
     gravarPreferencias(p, s);
     expect(lerPreferencias(s)).toEqual(p);
   });
 });
 
 describe("aplicarNoDocumento", () => {
-  test("define data-tema, data-densidade e .dark no modo escuro", () => {
+  test("define data-densidade e .dark no modo escuro", () => {
     const { doc, html, classes } = documento();
-    aplicarNoDocumento({ tema: "rosa", modo: "escuro", densidade: "grande" }, doc, sistema(false));
-    expect(html.dataset).toEqual({ tema: "rosa", densidade: "grande" });
+    aplicarNoDocumento({ modo: "escuro", densidade: "grande" }, doc, sistema(false));
+    expect(html.dataset).toEqual({ densidade: "grande" });
     expect(classes.has("dark")).toBe(true);
   });
   test("modo claro tira .dark mesmo com sistema escuro", () => {
@@ -77,10 +83,10 @@ describe("aplicarNoDocumento", () => {
   });
   test("modo sistema segue matchMedia", () => {
     const escuro = documento();
-    aplicarNoDocumento(PREFERENCIAS_PADRAO, escuro.doc, sistema(true));
+    aplicarNoDocumento({ ...PREFERENCIAS_PADRAO, modo: "sistema" }, escuro.doc, sistema(true));
     expect(escuro.classes.has("dark")).toBe(true);
     const claro = documento();
-    aplicarNoDocumento(PREFERENCIAS_PADRAO, claro.doc, sistema(false));
+    aplicarNoDocumento({ ...PREFERENCIAS_PADRAO, modo: "sistema" }, claro.doc, sistema(false));
     expect(claro.classes.has("dark")).toBe(false);
   });
 });
@@ -97,14 +103,34 @@ describe("SCRIPT_INLINE", () => {
   };
   test("aplica o que está gravado", () => {
     const s = storage();
-    gravarPreferencias({ tema: "rosa", modo: "escuro", densidade: "pequeno" }, s);
+    gravarPreferencias({ modo: "escuro", densidade: "pequeno" }, s);
     const { html, classes } = rodar(s, false);
-    expect(html.dataset).toEqual({ tema: "rosa", densidade: "pequeno" });
+    expect(html.dataset).toEqual({ densidade: "pequeno" });
     expect(classes.has("dark")).toBe(true);
   });
-  test("sem nada gravado usa o padrão e o sistema", () => {
+  test("JSON quebrado usa o padrão: claro mesmo com sistema escuro", () => {
     const { html, classes } = rodar(storage({ "wakecrm.preferencias": "{quebrado" }), true);
-    expect(html.dataset).toEqual({ tema: "verde", densidade: "medio" });
+    expect(html.dataset).toEqual({ densidade: "medio" });
+    expect(classes.has("dark")).toBe(false);
+  });
+  test("sem nada gravado abre claro mesmo com sistema escuro", () => {
+    const { classes } = rodar(storage(), true);
+    expect(classes.has("dark")).toBe(false);
+  });
+  test("SCRIPT_INLINE não define data-tema", () => {
+    const { html } = rodar(storage(), false);
+    expect(html.dataset).toEqual({ densidade: "medio" });
+  });
+  test("tema antigo gravado não chega ao documento e o modo vale", () => {
+    const s = storage({
+      "wakecrm.preferencias": JSON.stringify({
+        tema: "rosa",
+        modo: "sistema",
+        densidade: "grande",
+      }),
+    });
+    const { html, classes } = rodar(s, true);
+    expect(html.dataset).toEqual({ densidade: "grande" });
     expect(classes.has("dark")).toBe(true);
   });
 });
