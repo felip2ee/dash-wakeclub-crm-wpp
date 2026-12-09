@@ -104,7 +104,7 @@ function PipelinePage() {
       {pipeline.data ? (
         <PipelinePorEtapa colunas={pipeline.data.colunas} />
       ) : (
-        <Skeleton className="h-48 rounded-xl" />
+        <Skeleton className="h-48 rounded-lg" />
       )}
 
       <FaixaSomenteLeitura />
@@ -127,7 +127,7 @@ function PipelinePage() {
       ) : !pipeline.data ? (
         <div className="flex gap-3 overflow-hidden">
           {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-96 w-[85vw] max-w-[300px] shrink-0 rounded-xl" />
+            <Skeleton key={i} className="h-96 w-72 shrink-0 rounded-lg" />
           ))}
         </div>
       ) : (
@@ -138,7 +138,13 @@ function PipelinePage() {
             </p>
           )}
           {/* Celular: uma coluna por vez, com encaixe na rolagem horizontal. */}
-          <div className="-mx-4 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 pb-3 md:-mx-6 md:px-6">
+          {/* Região focável: quem usa teclado rola o quadro com as setas. */}
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Colunas do pipeline"
+            className="-mx-4 flex snap-x snap-mandatory scroll-px-4 items-start gap-6 overflow-x-auto px-4 pt-1 pb-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:-mx-6 md:scroll-px-6 md:px-6"
+          >
             {pipeline.data.colunas.map((coluna) => (
               <ColunaEtapa key={coluna.etapa} coluna={coluna} />
             ))}
