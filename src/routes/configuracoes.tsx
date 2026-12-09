@@ -234,7 +234,7 @@ function useSecoesCelular(): SecaoCelular[] {
     },
     {
       id: "tamanho",
-      titulo: "Tamanho e tema",
+      titulo: "Tamanho e modo",
       icone: Monitor,
       resumo: "Neste navegador",
       conteudo: (

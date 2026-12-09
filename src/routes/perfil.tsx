@@ -8,7 +8,6 @@ import { AvatarIniciais } from "@/components/ui/avatar-iniciais";
 import { Button } from "@/components/ui/button";
 import { SeletorDensidade } from "@/features/preferencias/SeletorDensidade";
 import { SeletorModo } from "@/features/preferencias/SeletorModo";
-import { SeletorTema } from "@/features/preferencias/SeletorTema";
 import { exigirSessao } from "@/server/auth";
 
 export const Route = createFileRoute("/perfil")({
@@ -45,9 +44,6 @@ function PerfilPage() {
           </h2>
           <p className="text-sm text-muted-foreground">Se aplica a todo o CRM neste navegador.</p>
         </div>
-        <Preferencia rotulo="Tema">
-          <SeletorTema />
-        </Preferencia>
         <Preferencia rotulo="Modo">
           <SeletorModo />
         </Preferencia>

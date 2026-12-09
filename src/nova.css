@@ -1,0 +1,175 @@
+/* Tema Nova Digital: tokens shadcn + acento, hachura e número grande.
+   Os valores de cor ficam em hex de propósito: scripts/contraste.test.ts lê este arquivo. */
+/* Satoshi vem do CDN da Fontshare (ver DESIGN.md): o app carrega no <head>, não aqui,
+   porque um @import url() depois de @import "tailwindcss" é descartado pelo build:
+   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap"> */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-quente: var(--quente);
+  --color-quente-foreground: var(--quente-foreground);
+  --color-morno: var(--morno);
+  --color-morno-foreground: var(--morno-foreground);
+  --color-frio: var(--frio);
+  --color-frio-foreground: var(--frio-foreground);
+  --color-acento: var(--acento);
+  --color-acento-suave: var(--acento-suave);
+  --color-acento-forte: var(--acento-forte);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --shadow-cartao: var(--sombra-cartao);
+}
+
+:root {
+  --radius: 1.25rem;
+  --sombra-cartao: 0 1px 2px rgb(26 18 15 / 4%), 0 4px 16px rgb(26 18 15 / 4%);
+
+  /* Núcleo neutro: tela cinza quente, cartão branco, tinta #1A120F. */
+  --background: #F2F0EE;
+  --foreground: #1A120F;
+  --card: #FFFFFF;
+  --card-foreground: #1A120F;
+  --popover: #FFFFFF;
+  --popover-foreground: #1A120F;
+  --primary: #1A120F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E9E6E3;
+  --secondary-foreground: #1A120F;
+  --muted: #E9E6E3;
+  --muted-foreground: #6B625D;
+  --accent: #E9E6E3;
+  --accent-foreground: #1A120F;
+  --border: #E4E0DC;
+  --input: #E4E0DC;
+  /* Anel de foco precisa de 3:1 (o acento dá 2,2:1 no claro): tinta no claro, acento no escuro. */
+  --ring: #1A120F;
+
+  /* Acento: dado/fundo/preenchimento. Nunca texto pequeno sobre branco (2,1:1). */
+  --acento: #6DB6F4;
+  --acento-suave: rgb(109 182 244 / 15%);
+  --acento-forte: #3A8FDB;
+
+  /* Semânticas e temperatura do lead: independentes do acento. */
+  --destructive: #C8372D;
+  --destructive-foreground: #FFFFFF;
+  --success: #1F7A4D;
+  --success-foreground: #FFFFFF;
+  --warning: #F2B441;
+  --warning-foreground: #1A120F;
+  --info: #2F6FB0;
+  --info-foreground: #FFFFFF;
+  --quente: #C2410C;
+  --quente-foreground: #FFFFFF;
+  --morno: #F2B441;
+  --morno-foreground: #1A120F;
+  --frio: #2F6FB0;
+  --frio-foreground: #FFFFFF;
+
+  --chart-1: #6DB6F4;
+  --chart-2: #3A8FDB;
+  --chart-3: #A8A29E;
+  --chart-4: #1A120F;
+  --chart-5: #BFDDF9;
+
+  /* Barra lateral escura nos dois temas. */
+  --sidebar: #1A120F;
+  --sidebar-foreground: #F2F0EE;
+  --sidebar-primary: #6DB6F4;
+  --sidebar-primary-foreground: #1A120F;
+  --sidebar-accent: #2B211D;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgb(255 255 255 / 8%);
+  --sidebar-ring: #6DB6F4;
+}
+
+.dark {
+  --background: #1A120F;
+  --foreground: #F5F2EF;
+  --card: #251C18;
+  --card-foreground: #F5F2EF;
+  --popover: #251C18;
+  --popover-foreground: #F5F2EF;
+  --primary: #F5F2EF;
+  --primary-foreground: #1A120F;
+  --secondary: #30261F;
+  --secondary-foreground: #F5F2EF;
+  --muted: #30261F;
+  --muted-foreground: #A89F99;
+  --accent: #30261F;
+  --accent-foreground: #F5F2EF;
+  --border: rgb(255 255 255 / 10%);
+  --input: rgb(255 255 255 / 14%);
+  --ring: #6DB6F4;
+  --chart-4: #F5F2EF;
+
+  --sidebar: #120C0A;
+  --sidebar-accent: #251C18;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Listras a 45° na cor do texto atual: série prevista/secundária. */
+@utility bg-hachura {
+  background-image: repeating-linear-gradient(45deg, currentColor 0 1.5px, transparent 1.5px 6px);
+}
+
+/* Número grande em peso leve; <span class="decimais">,24</span> fica menor e esmaecido. */
+@utility numero-grande {
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  & .decimais {
+    font-size: 0.6em;
+    opacity: 0.4;
+  }
+}
