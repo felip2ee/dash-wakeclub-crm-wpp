@@ -52,7 +52,7 @@ export function TamanhoInterface() {
           <RadioGroupPrimitive.Item
             key={o.valor}
             value={o.valor}
-            className="group flex min-h-11 items-center gap-3 rounded-xl border border-border p-3 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=checked]:border-transparent data-[state=checked]:bg-gradiente-primario data-[state=checked]:text-white motion-reduce:transition-none"
+            className="group flex min-h-11 items-center gap-3 rounded-xl border border-border p-3 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-[state=checked]:border-transparent data-[state=checked]:bg-gradiente-primario data-[state=checked]:text-white motion-reduce:transition-none"
           >
             <span
               aria-hidden

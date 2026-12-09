@@ -69,7 +69,7 @@ function PipelinePage() {
           type="button"
           disabled
           title="O pipeline é sempre o estado atual; as vendas contam o mês corrente"
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-card px-4 text-sm shadow-cartao disabled:cursor-not-allowed disabled:opacity-70"
         >
           <CalendarDays aria-hidden className="h-4 w-4" />
           <span className="font-semibold">Período:</span> estado atual
@@ -78,7 +78,7 @@ function PipelinePage() {
         <Select value={vendedor} onValueChange={setVendedor}>
           <SelectTrigger
             aria-label="Vendedor"
-            className="min-h-11 w-auto gap-2 rounded-xl bg-card px-4"
+            className="min-h-11 w-auto gap-2 rounded-full bg-card px-4 shadow-cartao"
           >
             <UserRound aria-hidden className="h-4 w-4" />
             <span className="font-semibold">Vendedor:</span>

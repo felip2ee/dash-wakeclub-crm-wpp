@@ -1,4 +1,10 @@
-# Referências de interface (WakeCRM)
+# Referências de interface (WakeCRM): histórico
+
+> **Histórico, não é mais referência.** Desde 09/12/2026 a WakeCRM segue o design system
+> Nova Digital (`docs/design.md`; spec
+> `docs/superpowers/specs/2026-12-09-novadigital-design-system-design.md`). As imagens e as
+> regras abaixo (tema verde, tema rosa, modo escuro como padrão) ficam só como registro até
+> o dono decidir removê-las. Em conflito com `docs/design.md`, vale `docs/design.md`.
 
 Imagens enviadas pelo dono em 04/11/2026 como **referência exata** de como as telas devem
 ficar. Regra dada junto com as imagens:
@@ -38,9 +44,9 @@ usar avatar com iniciais (componente `Avatar` já existente) no lugar.
 
 ## Como usar
 
-- Qualquer tela nova ou reformada parte destas imagens. Em dúvida entre a imagem e um
-  componente atual, vale a imagem (com o tema verde).
+- Não use mais estas imagens como referência de tela nova ou reformada: vale o padrão Nova
+  Digital de `docs/design.md`. Elas servem só para entender decisões antigas.
 - As decisões de tokens, temas e densidade estão na spec
   `docs/superpowers/specs/2026-11-05-wakecrm-interface.md`; o plano de execução em
   `docs/superpowers/plans/2026-11-05-wakecrm-interface.md`.
-- `docs/design.md` aponta para esta pasta.
+- `docs/design.md` marca esta pasta como histórico.

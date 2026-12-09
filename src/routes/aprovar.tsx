@@ -41,13 +41,13 @@ function AtalhosAdmin() {
     <div className="flex w-full flex-wrap items-start justify-between gap-3">
       <Link
         to="/revisar-decisoes"
-        className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Revisão das decisões
       </Link>
       <Link
         to="/fila-envio"
-        className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Fila de envio
       </Link>
@@ -172,7 +172,7 @@ function AprovarPage() {
           <button
             type="button"
             onClick={() => void fila.refetch()}
-            className="min-h-11 font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="min-h-11 font-semibold text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Tentar novamente
           </button>

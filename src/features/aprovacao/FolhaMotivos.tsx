@@ -66,7 +66,7 @@ export function FolhaMotivos({
                     aria-pressed={marcado}
                     onClick={() => alternar(m)}
                     className={cn(
-                      "min-h-11 rounded-full border px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "min-h-11 rounded-full border px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                       marcado
                         ? "border-transparent bg-gradiente-primario text-white"
                         : "border-border bg-card hover:bg-accent",

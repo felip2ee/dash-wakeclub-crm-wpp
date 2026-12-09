@@ -29,7 +29,7 @@ import { RespostasRapidasCartao } from "@/features/configuracoes/RespostasRapida
 import { Secao } from "@/features/configuracoes/Secao";
 import { StatusWhatsapp, useSaudeNumero } from "@/features/configuracoes/StatusWhatsapp";
 import { TamanhoInterface } from "@/features/configuracoes/TamanhoInterface";
-import { TemaEModo } from "@/features/configuracoes/TemaEModo";
+import { ModoInterface } from "@/features/configuracoes/ModoInterface";
 import { CHAVE_CONFIG_PIX, resumoConfigPix, VendaPix } from "@/features/configuracoes/VendaPix";
 import { DistribuicaoLeads, usePainelAdmin, Usuarios } from "@/features/configuracoes/Usuarios";
 import { totalPesoAtivo } from "@/features/configuracoes/peso";
@@ -86,7 +86,7 @@ function ConfiguracoesPage() {
       <div className="hidden space-y-4 md:block">
         <div className="grid gap-4 xl:grid-cols-[2fr_1fr]">
           <TamanhoInterface />
-          <TemaEModo />
+          <ModoInterface />
         </div>
         <div className="grid gap-4 xl:grid-cols-[3fr_2fr]">
           <Usuarios />
@@ -240,7 +240,7 @@ function useSecoesCelular(): SecaoCelular[] {
       conteudo: (
         <div className="space-y-4">
           <TamanhoInterface />
-          <TemaEModo />
+          <ModoInterface />
         </div>
       ),
     },

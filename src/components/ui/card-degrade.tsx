@@ -3,7 +3,7 @@ import { Info, type LucideIcon } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
-// Cartão de KPI em degradê do tema (referência 03): ícone + título, valor
+// Cartão de KPI em destaque escuro (--gradiente-primario, tinta Nova): ícone + título, valor
 // grande e legenda. `info` vira o botão ⓘ com a explicação do número.
 export function CardDegrade({
   titulo,

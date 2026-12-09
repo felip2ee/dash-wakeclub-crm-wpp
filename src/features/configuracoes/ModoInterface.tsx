@@ -3,7 +3,7 @@ import { Palette } from "lucide-react";
 import { SeletorModo } from "@/features/preferencias/SeletorModo";
 import { Secao } from "./Secao";
 
-export function TemaEModo() {
+export function ModoInterface() {
   return (
     <Secao
       id="modo"
