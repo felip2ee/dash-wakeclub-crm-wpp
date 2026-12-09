@@ -287,8 +287,9 @@ export async function lerComercial(
 export type EtapaFunil = { rotulo: string; quantidade: number };
 
 /**
- * Funil da coorte de `lerComercial` (mesmo `NOVOS`). "Chegou até" lê a etapa atual: o banco
- * não guarda histórico de etapa. Encerrado conta só em Novos; Compraram = `coorte.compraram`.
+ * Funil da coorte de `lerComercial` (mesmo `NOVOS`). "Chegou até" lê a etapa atual (o banco
+ * não guarda histórico de etapa) ou a compra: quem comprou passou por todas as etapas.
+ * Encerrado sem compra conta só em Novos; Compraram = `coorte.compraram`.
  */
 export async function lerFunilCoorte(
   db: ClienteDb,
@@ -300,14 +301,13 @@ export async function lerFunilCoorte(
     `with ${LIM}, ${PRIMEIRA}, ${NOVOS}, c as (
        select case when l.etiqueta <> 'Encerrado' then array_position($6::text[], l.etiqueta) end
                 as ordem,
-              exists (select 1 from wakeclub.vendas v
-                       where v.lead_id = n.id and v.status = 'paga') as comprou
-         from novos n join wakeclub.leads l on l.id = n.id
-        where n.atual)
+              exists (select from wakeclub.vendas v where v.lead_id = n.id and v.status = 'paga')
+                as comprou
+         from novos n join wakeclub.leads l on l.id = n.id where n.atual)
      select count(*)::int as "Novos",
-            count(*) filter (where ordem >= array_position($6::text[], 'Em atendimento'))::int
+            count(*) filter (where comprou or ordem >= array_position($6::text[], 'Em atendimento'))::int
               as "Em atendimento",
-            count(*) filter (where ordem >= array_position($6::text[], 'Link enviado'))::int
+            count(*) filter (where comprou or ordem >= array_position($6::text[], 'Link enviado'))::int
               as "Link enviado",
             count(*) filter (where comprou)::int as "Compraram"
        from c`,
@@ -316,7 +316,8 @@ export async function lerFunilCoorte(
   return Object.entries(rows[0]).map(([rotulo, n]) => ({ rotulo, quantidade: Number(n) }));
 }
 
-export type PontoDia = { dia: string /* YYYY-MM-DD SP */; faturamento: number; meta: number };
+/** `dia` YYYY-MM-DD SP; `vendas` e `meta` (`meta_vendas_dia`) contam vendas pagas; R$ no faturamento. */
+export type PontoDia = { dia: string; vendas: number; faturamento: number; meta: number };
 
 /** Um ponto por dia SP do período: vendas pagas do dia e a meta por dia da configuração. */
 export async function lerSerieDiaria(
@@ -326,23 +327,23 @@ export async function lerSerieDiaria(
 ): Promise<PontoDia[]> {
   const [serie, meta] = await Promise.all([
     db.query(
-      `select to_char(d, 'YYYY-MM-DD') as dia, coalesce(sum(v.valor), 0) as faturamento
+      `select to_char(d, 'YYYY-MM-DD') as dia, count(v.id)::int as vendas,
+              coalesce(sum(v.valor), 0) as faturamento
          from generate_series($1::date, $2::date, interval '1 day') d
          left join wakeclub.vendas v
            on v.status = 'paga'
           and v.comprada_em >= d::timestamp at time zone ${SP}
           and v.comprada_em < (d + interval '1 day')::timestamp at time zone ${SP}
           and ($3::uuid is null or v.vendedor_id = $3::uuid)
-        group by d
-        order by d`,
+        group by d order by d`,
       [periodo.de, periodo.ate, vendedorId],
     ),
     db.query(META_DIA),
   ]);
-  const porDia = metaDia(meta.rows);
   return serie.rows.map((r) => ({
     dia: r.dia as string,
+    vendas: Number(r.vendas),
     faturamento: Number(r.faturamento),
-    meta: porDia,
+    meta: metaDia(meta.rows),
   }));
 }

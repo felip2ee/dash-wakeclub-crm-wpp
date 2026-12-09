@@ -240,6 +240,13 @@ describe.skipIf(!bancoTesteAtivo)("funil da coorte e série diária", () => {
     expect((await lerFunilCoorte(db(), outubro, a)).map((e) => e.quantidade)).toEqual([1, 0, 0, 0]);
   });
 
+  test("quem comprou chegou a todas as etapas anteriores", async () => {
+    const a = await criarVendedor("Vendedor Funil Monotônico");
+    const l = await lead(a, "2026-10-03T15:00:00Z"); // fica em Novo lead
+    await vender(l.telefone, "2026-10-04T15:00:00Z", 360);
+    expect((await lerFunilCoorte(db(), outubro, a)).map((e) => e.quantidade)).toEqual([1, 1, 1, 1]);
+  });
+
   test("funil vazio devolve zeros", async () => {
     const a = await criarVendedor("Vendedor Funil Vazio");
     expect(await lerFunilCoorte(db(), outubro, a)).toEqual([
@@ -254,9 +261,9 @@ describe.skipIf(!bancoTesteAtivo)("funil da coorte e série diária", () => {
     const a = await criarVendedor("Vendedor Série Vazia");
     const serie = await lerSerieDiaria(db(), outubro, a);
     expect(serie).toHaveLength(31);
-    expect(serie[0]).toEqual({ dia: "2026-10-01", faturamento: 0, meta: 2 });
+    expect(serie[0]).toEqual({ dia: "2026-10-01", vendas: 0, faturamento: 0, meta: 2 });
     expect(serie[30].dia).toBe("2026-10-31");
-    expect(serie.every((p) => p.faturamento === 0)).toBe(true);
+    expect(serie.every((p) => p.faturamento === 0 && p.vendas === 0)).toBe(true);
   });
 
   test("venda 23h30 SP cai no dia SP", async () => {
@@ -265,8 +272,11 @@ describe.skipIf(!bancoTesteAtivo)("funil da coorte e série diária", () => {
     await vender(l.telefone, "2026-10-10T02:30:00Z", 150.5);
     await vender(l.telefone, "2026-10-09T15:00:00Z", 100);
     const serie = await lerSerieDiaria(db(), outubro, a);
-    expect(serie.find((p) => p.dia === "2026-10-09")?.faturamento).toBe(250.5);
-    expect(serie.find((p) => p.dia === "2026-10-10")?.faturamento).toBe(0);
+    expect(serie.find((p) => p.dia === "2026-10-09")).toMatchObject({
+      vendas: 2,
+      faturamento: 250.5,
+    });
+    expect(serie.find((p) => p.dia === "2026-10-10")).toMatchObject({ vendas: 0, faturamento: 0 });
   });
 
   test("série respeita o vendedor", async () => {
