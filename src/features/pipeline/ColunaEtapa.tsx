@@ -5,10 +5,8 @@ import { moeda, plural } from "@/lib/formato";
 import type { LeadPipeline } from "@/server/leads";
 import type { ColunaPipeline } from "@/lib/pipeline";
 import { CardLead } from "./CardLead";
+import { VISIVEIS } from "./destaque";
 import { progressoDaEtapa } from "./progresso";
-
-// Coluna grande demais vira rolagem infinita; mostra as primeiras e um "+ n leads" (referência 05).
-const VISIVEIS = 20;
 
 export function ColunaEtapa({
   coluna,
