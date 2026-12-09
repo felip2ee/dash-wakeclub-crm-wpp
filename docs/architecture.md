@@ -188,11 +188,12 @@ lateral no desktop e as abas inferiores no celular, com itens por papel definido
   atendente para `/inicio`; vale após o login e quando um papel abre a página do outro.
   `/inicio` redireciona o admin; `/meus-leads` redireciona o admin para `/kanban`;
   `/followups` redireciona o admin para `/wf02?aba=followups`.
-- **Preferências** (`src/features/preferencias/`): tema (`verde` ou `rosa`), modo (`sistema`,
-  `claro`, `escuro`) e densidade (`grande`, `medio`, `pequeno`) ficam em `localStorage`, na
-  chave `wakecrm.preferencias`, e vão ao `<html>` como `data-tema`, `data-densidade` e a
-  classe `.dark`. Um script inline no `<head>` aplica antes da hidratação para não piscar.
-  Valem só para o navegador em que foram escolhidas. Tokens em `docs/design.md`.
+- **Preferências** (`src/features/preferencias/`): modo (`claro`, `escuro`, `sistema`; sem nada
+  guardado, vale `claro`) e densidade (`grande`, `medio`, `pequeno`) ficam em `localStorage`, na
+  chave `wakecrm.preferencias`, e vão ao `<html>` como `data-densidade` e a classe `.dark`. Não
+  há mais `tema` nem `data-tema`; um `tema` antigo guardado é ignorado. Um script inline no
+  `<head>` aplica antes da hidratação para não piscar. Valem só para o navegador em que foram
+  escolhidas. Tokens em `docs/design.md`.
 
 ## Rotas e superfícies HTTP
 

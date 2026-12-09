@@ -3,7 +3,7 @@
  * diária, leads novos por coorte (primeira mensagem do lead no período), conversão da
  * coorte em venda paga em qualquer data, origem do lead e tempo de primeira resposta.
  *
- * Também o funil da coorte e a série diária de faturamento contra a meta (Visão geral).
+ * Também o funil da coorte e a série diária de vendas contra a meta (Visão geral).
  *
  * Dias e limites são de São Paulo, no SQL, como em `dinheiro.ts`. Coorte filtra por
  * `leads.atendente_id`; vendas por `vendas.vendedor_id`. `agora` existe para o teste.
@@ -329,7 +329,7 @@ export async function lerSerieDiaria(
     db.query(
       `select to_char(d, 'YYYY-MM-DD') as dia, count(v.id)::int as vendas,
               coalesce(sum(v.valor), 0) as faturamento
-         from generate_series($1::date, $2::date, interval '1 day') d
+         from generate_series($1::date::timestamp, $2::date::timestamp, interval '1 day') d
          left join wakeclub.vendas v
            on v.status = 'paga'
           and v.comprada_em >= d::timestamp at time zone ${SP}

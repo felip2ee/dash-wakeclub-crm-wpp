@@ -54,10 +54,21 @@ export async function lerAlertas(
   };
 }
 
+const DIA_MS = 86_400_000;
+const MAX_DIAS_PERIODO = 366;
+
+/** Período em datas de São Paulo (`YYYY-MM-DD`), de 1 a 366 dias: a série devolve uma linha por dia. */
+export const periodoSchema = z
+  .object({ de: z.string().date(), ate: z.string().date() })
+  .refine((p) => p.de <= p.ate, { message: "A data inicial não pode ser depois da final." })
+  .refine((p) => (Date.parse(p.ate) - Date.parse(p.de)) / DIA_MS + 1 <= MAX_DIAS_PERIODO, {
+    message: "O período pode ter no máximo 366 dias.",
+  });
+
 export const getVisaoGeral = createServerFn({ method: "GET" })
   .validator(
     z.object({
-      periodo: z.object({ de: z.string().date(), ate: z.string().date() }),
+      periodo: periodoSchema,
       vendedorId: z.string().uuid().optional(),
     }),
   )

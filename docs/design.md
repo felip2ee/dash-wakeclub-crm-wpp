@@ -78,8 +78,16 @@ variação em chip ao lado do número, série prevista em hachura.
 - shadcn/ui estilo `new-york`, ícones `lucide` (`components.json`), em `src/components/ui/`.
 - **Peças Nova** (cópias do registro, não editar à mão; ressincronize pelo design system):
   `barra-lateral`, `barra-superior`, `abas-inferiores`, `kpi`, `chip` (`ChipVariacao`,
-  `ChipStatus`, `Contador`), `avatares`, `progresso`, `abas-pilula`, `funil`,
-  `barras-hachuradas`, `grade-bolinhas`, `cartao-tarefas`, `kanban`, `chart`.
+  `ChipStatus`, `Contador`), `avatares`, `progresso`, `funil`,
+  `barras-hachuradas`, `grade-bolinhas`, `cartao-tarefas`, `kanban`.
+- `chart` não é peça Nova: é o `chart` padrão do shadcn, e a cópia da WakeCRM tem o ajuste do
+  Tailwind v4. Nunca sobrescreva `src/components/ui/chart.tsx`.
+- **Ressincronizar peças Nova:** sirva o `public/` do repositório do design system numa porta
+  local; em `components.json`, troque `"registries": {}` por
+  `"registries": {"@nova": "http://localhost:<porta>/r/{name}.json"}` (temporário); rode
+  `bunx shadcn add @nova/<item>`; reverta o que o shadcn sobrescrever como efeito de
+  dependência (`chart.tsx`, `button.tsx`, `card.tsx`, `package.json`, `bun.lock`); rode o
+  prettier nos arquivos sincronizados; por fim volte `registries` para `{}`.
 - Peças da WakeCRM: `CardDegrade` (`ui/card-degrade.tsx`, KPI em destaque escuro do "Meu
   painel" e de Vendas, com ⓘ), `ChipTemperatura` (Quente / Morno / Frio, fundo sólido) e
   `AvatarIniciais` (iniciais do nome, cor derivada do nome).
