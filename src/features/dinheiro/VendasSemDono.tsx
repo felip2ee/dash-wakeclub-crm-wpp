@@ -55,7 +55,7 @@ export function VendasSemDono() {
     );
 
   return (
-    <div className="-mx-4 overflow-x-auto px-4">
+    <div className="relative -mx-4 overflow-x-auto px-4">
       <table className="w-full min-w-[40rem] text-sm">
         <thead className="text-left text-xs text-muted-foreground">
           <tr className="border-b border-border">
