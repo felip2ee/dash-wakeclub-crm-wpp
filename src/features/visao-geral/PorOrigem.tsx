@@ -30,7 +30,7 @@ type Linha = {
 
 function Tabela({ titulo, linhas }: { titulo: string; linhas: Linha[] }) {
   return (
-    <div className="-mx-4 overflow-x-auto px-4">
+    <div className="-mx-6 overflow-x-auto px-6">
       <table className="w-full min-w-[30rem] text-sm">
         <thead className="text-left text-xs text-muted-foreground">
           <tr className="border-b border-border">
@@ -73,7 +73,7 @@ function Tabela({ titulo, linhas }: { titulo: string; linhas: Linha[] }) {
 export function PorOrigem({ comercial }: { comercial: ResumoComercial | undefined }) {
   const vazio = comercial?.leadsNovos.atual === 0;
   return (
-    <section className="rounded-xl border border-border bg-card p-4">
+    <section className="h-full rounded-lg bg-card p-6 text-card-foreground shadow-cartao">
       <header className="flex items-start gap-3">
         <Megaphone aria-hidden className="mt-0.5 h-6 w-6 shrink-0" />
         <div>

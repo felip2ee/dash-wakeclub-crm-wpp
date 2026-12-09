@@ -21,7 +21,7 @@ export function DesempenhoVendedores({
   const vendas = linhas.reduce((t, r) => t + r.vendas, 0);
   const valor = Math.round(linhas.reduce((t, r) => t + r.valor, 0) * 100) / 100;
   return (
-    <section className="rounded-xl border border-border bg-card p-4">
+    <section className="h-full rounded-lg bg-card p-6 text-card-foreground shadow-cartao">
       <header className="flex items-start gap-3">
         <Trophy aria-hidden className="mt-0.5 h-6 w-6 shrink-0" />
         <div>
@@ -29,7 +29,7 @@ export function DesempenhoVendedores({
           <p className="text-sm text-muted-foreground">Ranking por valor vendido no período</p>
         </div>
       </header>
-      <div className="-mx-4 mt-3 overflow-x-auto px-4">
+      <div className="-mx-6 mt-3 overflow-x-auto px-6">
         <table className="w-full min-w-[26rem] text-sm">
           <thead className="text-left text-xs text-muted-foreground">
             <tr className="border-b border-border">
