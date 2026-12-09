@@ -29,10 +29,16 @@ export function FaturamentoDiario({ serie }: { serie: PontoDia[] | undefined }) 
       )}
       {serie && !vazio && (
         // Períodos longos rolam dentro do cartão para as barras não sumirem no celular.
-        <div className="-mx-2 overflow-x-auto px-2">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Vendas por dia × meta"
+          className="-mx-2 overflow-x-auto rounded-md px-2 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
           <div style={{ minWidth: `${serie.length * 1.75}rem` }}>
             <BarrasHachuradas
               rotulo="Vendas pagas por dia e meta do dia"
+              rotulos={{ real: "Vendas pagas", previsto: "Meta do dia" }}
               dados={serie.map((p) => ({
                 rotulo: diaCurto(p.dia),
                 real: p.vendas,

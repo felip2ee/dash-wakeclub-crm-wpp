@@ -7,26 +7,29 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart";
 
-const config = {
-  real: { label: "Real", color: "var(--chart-1)" },
-  previsto: { label: "Previsto", color: "var(--chart-2)" },
-} satisfies ChartConfig;
 const padrao = (v: number) => new Intl.NumberFormat("pt-BR").format(v);
 
 export function BarrasHachuradas({
   dados,
   formatar = padrao,
   rotulo = "Real e previsto",
+  rotulos = { real: "Real", previsto: "Previsto" },
 }: {
   dados: { rotulo: string; real: number; previsto: number }[];
   formatar?: (v: number) => string;
   rotulo?: string;
+  rotulos?: { real: string; previsto: string };
 }) {
+  const config = {
+    real: { label: rotulos.real, color: "var(--chart-1)" },
+    previsto: { label: rotulos.previsto, color: "var(--chart-2)" },
+  } satisfies ChartConfig;
   const id = `nova-${useId().replace(/:/g, "")}`;
   if (dados.length === 0)
     return <p className="text-sm text-muted-foreground">Sem dados no período</p>;
   return (
-    <figure>
+    // relative: prende o sr-only da tabela (ver kanban.tsx).
+    <figure className="relative">
       <ChartContainer config={config} className="aspect-auto h-56 w-full" aria-hidden>
         <BarChart data={dados} margin={{ left: 4, right: 4 }}>
           <defs>
@@ -59,8 +62,8 @@ export function BarrasHachuradas({
         <thead>
           <tr>
             <th scope="col">Período</th>
-            <th scope="col">Real</th>
-            <th scope="col">Previsto</th>
+            <th scope="col">{rotulos.real}</th>
+            <th scope="col">{rotulos.previsto}</th>
           </tr>
         </thead>
         <tbody>

@@ -3,6 +3,14 @@ import { ChipVariacao } from "@/components/ui/chip";
 import { Progresso } from "@/components/ui/progresso";
 
 type Tarefa = { titulo: string; detalhe: string; progresso?: number; href?: string };
+export type RenderLinkTarefa = (
+  tarefa: Tarefa,
+  conteudo: ReactNode,
+  props: { className: string },
+) => ReactNode;
+
+const classeLink =
+  "-mx-2 block min-h-11 space-y-2 rounded-md p-2 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring";
 
 export function CartaoTarefas({
   titulo,
@@ -10,12 +18,15 @@ export function CartaoTarefas({
   variacao,
   tarefas,
   acao,
+  renderLink,
 }: {
   titulo: string;
   total: number;
   variacao?: number | null;
   tarefas: Tarefa[];
   acao?: ReactNode;
+  // Para usar o Link do roteador do app; sem ele, <a href>.
+  renderLink?: RenderLinkTarefa;
 }) {
   return (
     <section className="flex flex-col gap-4 rounded-lg bg-card p-6 text-card-foreground shadow-cartao">
@@ -41,12 +52,13 @@ export function CartaoTarefas({
           return (
             <li key={`${i}-${t.titulo}`} className="py-2">
               {t.href ? (
-                <a
-                  href={t.href}
-                  className="-mx-2 block space-y-2 rounded-md p-2 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {conteudo}
-                </a>
+                renderLink ? (
+                  renderLink(t, conteudo, { className: classeLink })
+                ) : (
+                  <a href={t.href} className={classeLink}>
+                    {conteudo}
+                  </a>
+                )
               ) : (
                 <div className="space-y-2 py-2">{conteudo}</div>
               )}

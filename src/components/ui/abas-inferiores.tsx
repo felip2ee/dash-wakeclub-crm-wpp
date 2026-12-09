@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { contagemNav, type ItemNav, type RenderLink } from "@/components/ui/barra-lateral";
 
+// No escuro a barra (#120C0A) some contra o fundo (1,05:1); o anel --sidebar-accent dá 3,2:1 (WCAG 1.4.11).
 // Barra flutuante para celular: respeita a área segura do iPhone (o app precisa de viewport-fit=cover).
 export function AbasInferiores({
   itens,
@@ -19,7 +20,7 @@ export function AbasInferiores({
         className,
       )}
     >
-      <ul className="mb-3 flex gap-1 rounded-full bg-sidebar p-1.5 text-sidebar-foreground shadow-lg">
+      <ul className="mb-3 flex gap-1 rounded-full bg-sidebar p-1.5 text-sidebar-foreground shadow-lg dark:ring-1 dark:ring-sidebar-accent">
         {itens.map((item) => {
           const Icone = item.icone;
           const conteudo = (

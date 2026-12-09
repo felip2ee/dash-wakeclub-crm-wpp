@@ -43,12 +43,16 @@ export function Funil({
   const hs = alturas(dados.map((e) => e.quantidade));
   const n = dados.length;
   return (
-    <figure className="space-y-2">
+    // relative: prende o sr-only da tabela; sem ele vaza e alarga a página no celular.
+    <figure className="relative space-y-2">
       <div aria-hidden className="relative">
         <div className="grid" style={{ gridTemplateColumns: `repeat(${n || 1}, 1fr)` }}>
           {dados.map((e) => (
             <div key={e.rotulo} className="px-1 text-xs">
-              <p className="text-muted-foreground">{e.rotulo}</p>
+              {/* min-h-8 + line-clamp-2: rótulo longo quebra sem empurrar o número; todos os números alinham. */}
+              <p className="line-clamp-2 min-h-8 break-words sm:min-h-0 text-muted-foreground">
+                {e.rotulo}
+              </p>
               <p className="numero-grande text-lg">{formatar(e.quantidade)}</p>
             </div>
           ))}
